@@ -1,0 +1,16 @@
+{
+  "name": "aruverse",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  },
+  "build": {
+    "command": "npm run release"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

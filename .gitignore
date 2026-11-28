@@ -4,6 +4,7 @@ dist/
 coverage/
 .aistudio/
 .arcade-release-*/
+.wrangler/
 .DS_Store
 *.log
 .env*

@@ -2,10 +2,13 @@
 
 > A personal interactive universe of homemade games, 3D simulations, cozy sandboxes, and tactile physics toys, crafted for desktop and mobile browsers.
 
+[![Live Demo](https://img.shields.io/badge/live-aruverse.arudo999.workers.dev-facc15?style=flat-square&labelColor=0e0e13)](https://aruverse.arudo999.workers.dev)
 [![Version](https://img.shields.io/badge/release-v1.0.0-ffffff?style=flat-square&labelColor=0e0e13)](./CHANGELOG.md)
 [![Interactive Worlds](https://img.shields.io/badge/worlds-18_playable-38bdf8?style=flat-square&labelColor=0e0e13)](#exhibition-catalog)
 [![Multiplayer](https://img.shields.io/badge/multiplayer-5_live_P2P_titles-f59e0b?style=flat-square&labelColor=0e0e13)](#multiplayer-room-sync)
 [![License: MIT](https://img.shields.io/badge/license-MIT-34d399?style=flat-square&labelColor=0e0e13)](./LICENSE)
+
+**Live Site:** [https://aruverse.arudo999.workers.dev](https://aruverse.arudo999.workers.dev)
 
 **ARUVERSE** is a museum-grade personal web arcade and creative coding showcase built by [Aldo Prawiro Akbar](https://github.com/aldoprawiroa). Instead of limiting itself to one genre, ARUVERSE provides a restrained architectural obsidian frame where wildly different worlds (from 3D orbital astronomy and cellular-automata alchemy labs to P2P multiplayer racers, gothic 3D chess, and soft-body WebGL2 toys) live side by side and launch full-screen with zero downloads.
 
@@ -170,16 +173,15 @@ ARUVERSE is built to scale cleanly to dozens of experiments:
 
 ## Deployment (Zero Watermark & Instant Edge Updates)
 
-### Cloudflare Pages (Recommended)
-Cloudflare Pages serves ARUVERSE with **zero watermarks**, **unlimited free bandwidth** (ideal for 73 MB of 3D game assets), and **instant global edge propagation**:
+### Cloudflare Workers with Static Assets (Recommended)
+ARUVERSE is configured out of the box with [`wrangler.jsonc`](./wrangler.jsonc) and [`public/_headers`](./public/_headers) for **Cloudflare Workers Static Assets** (zero watermarks, unlimited free static bandwidth, instant global edge propagation):
 
-1. Push this repository to GitHub.
-2. In the Cloudflare Dashboard, open **Workers & Pages -> Create -> Pages -> Connect to Git**.
-3. Select your repository and configure:
-   - **Framework preset**: `Vite`
-   - **Build command**: `npm run release`
-   - **Build output directory**: `dist`
-4. Deploy. `public/_headers` ensures `index.html` always serves fresh (`no-cache`) on every push while hashed `/assets/*` files cache immutably for near-instant loads.
+1. Push this repository to GitHub (`main` branch).
+2. In the Cloudflare Dashboard, open **Workers & Pages -> Create application -> Import a repository** and select `aldoprawiroa/aruverse`.
+3. Keep the default deploy command (`npx wrangler deploy`): Wrangler automatically runs `npm run release` (validating all 18 bundles and building `dist/`) via `wrangler.jsonc` and publishes straight to the edge.
+4. `public/_headers` ensures `index.html` always serves fresh (`no-cache`) on every push while hashed `/assets/*` files cache immutably.
+
+*(Alternatively, this repo also deploys directly to **Cloudflare Pages** with build command `npm run release` and output directory `dist`.)*
 
 ---
 
