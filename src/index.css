@@ -1,0 +1,94 @@
+@import "tailwindcss" source("../src");
+@source "../index.html";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --surface-0: #07070a;
+    --surface-1: #0e0e13;
+    --surface-2: #15151c;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #07070a;
+    color: #f4f4f5;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Tactile architectural obsidian micro-grain (zero-cost SVG data URI) */
+.obsidian-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Hide horizontal scrollbar on touch filter rails cleanly */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .sticky-filter-bar {
+    position: sticky;
+    top: calc(58px + env(safe-area-inset-top));
+  }
+}
+
+/* Pure GPU ambient micro-particle drift */
+@keyframes labMoteFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) scale(1.15);
+    opacity: 0.58;
+  }
+}
+
+@keyframes slowOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mote {
+  animation: labMoteFloat var(--mote-dur, 8s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-orbit-slow {
+  animation: slowOrbitSpin var(--orbit-dur, 48s) linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mote,
+  .animate-orbit-slow,
+  .animate-pulse {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ARUVERSE | Interactive Creative Lab",
+  "description": "A personal universe of homemade games, 3D scientific simulations, cozy sandboxes, and tactile physics toys built for desktop and mobile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
