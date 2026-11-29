@@ -9,6 +9,7 @@ interface EntranceGateProps {
   onEnter: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
+  isDiving?: boolean;
 }
 
 /**
@@ -21,6 +22,7 @@ export const EntranceGate: React.FC<EntranceGateProps> = ({
   onEnter,
   soundEnabled,
   onToggleSound,
+  isDiving = false,
 }) => {
   const counts = getCatalogCounts(EXPERIENCES);
 
@@ -69,7 +71,9 @@ export const EntranceGate: React.FC<EntranceGateProps> = ({
         {/* Subtle Architectural Orbital Ring Framing the Wordmark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] rounded-full border border-white/[0.05] animate-orbit-slow"
+          className={`pointer-events-none absolute w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] rounded-full border border-white/[0.05] animate-orbit-slow transition-transform duration-500 ease-out ${
+            isDiving ? 'scale-105 border-white/[0.1]' : ''
+          }`}
           style={{ '--orbit-dur': '72s' } as React.CSSProperties}
         >
           <span className="absolute -top-[3px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-sky-400/80" />
@@ -82,7 +86,7 @@ export const EntranceGate: React.FC<EntranceGateProps> = ({
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="font-mono text-xs sm:text-[13px] text-zinc-400 tracking-wide"
         >
-          {counts.all} Interactive Worlds · Games · Simulations · 3D Toys
+          {counts.all} Playable Worlds · Instant Browser Access
         </motion.p>
 
         <motion.h1
@@ -135,7 +139,7 @@ export const EntranceGate: React.FC<EntranceGateProps> = ({
       >
         <span>{counts.games} {counts.games === 1 ? 'Game' : 'Games'}</span>
         <span aria-hidden="true" className="text-zinc-700">·</span>
-        <span>{counts.simulations} {counts.simulations === 1 ? 'Simulation' : 'Simulations'}</span>
+        <span>{counts.simulations} {counts.simulations === 1 ? '3D Simulation' : 'Simulations'}</span>
         <span aria-hidden="true" className="text-zinc-700">·</span>
         <span>{counts.sandboxes} {counts.sandboxes === 1 ? 'Sandbox' : 'Sandboxes'}</span>
         <span aria-hidden="true" className="text-zinc-700">·</span>

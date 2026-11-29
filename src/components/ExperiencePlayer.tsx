@@ -23,6 +23,8 @@ import { uiSound } from '../utils/uiSound';
 interface ExperiencePlayerProps {
   experience: ExperienceEntry;
   roomCode: string | null;
+  playerName: string;
+  onSessionComplete: (gameId: string, durationSeconds: number, startedAtIso: string) => void;
   onExit: () => void;
 }
 
@@ -44,12 +46,14 @@ interface WebKitElement extends HTMLElement {
 function buildFallbackInteractiveSrcDoc(
   item: ExperienceEntry,
   iframeUrl: string,
-  roomCode: string | null
+  roomCode: string | null,
+  playerName: string
 ): string {
   const safeTitle = item.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const safePath = item.path.replace(/</g, '&lt;');
   const safeControls = item.controlsSummary.replace(/</g, '&lt;');
   const safeMode = item.modeBadge.replace(/</g, '&lt;');
+  const safePlayer = playerName.replace(/</g, '&lt;').replace(/>/g, '&gt;') || 'Guest';
   const mountPath = `public/games/${item.id}/index.html`;
   const roomDisplay = roomCode
     ? `Room ${roomCode} (?room=${roomCode})`
@@ -102,7 +106,7 @@ function buildFallbackInteractiveSrcDoc(
     <div class="kicker">ARUVERSE DROP-IN MOUNT READY · ${safeMode}</div>
     <h1>${safeTitle}</h1>
     <p>Running full-bleed at <strong>100vw × 100dvh</strong> and targeting <code>${safePath}</code>. Drop your compiled build bundle into Netlify static hosting at:</p>
-    <div class="code-box">${mountPath}<br/><span style="color:#a1a1aa;">Iframe URL:</span> ${iframeUrl}<br/><span style="color:#a1a1aa;">Session:</span> ${roomDisplay}</div>
+    <div class="code-box">${mountPath}<br/><span style="color:#a1a1aa;">Iframe URL:</span> ${iframeUrl}<br/><span style="color:#a1a1aa;">Player:</span> ${safePlayer}<br/><span style="color:#a1a1aa;">Session:</span> ${roomDisplay}</div>
     <div class="meta">Controls: ${safeControls}</div>
     <div class="telemetry" id="telemetry">Interactive Frame Ready · Tap, drag, or press WASD / Arrows</div>
   </div>
@@ -169,14 +173,25 @@ function buildFallbackInteractiveSrcDoc(
 export const ExperiencePlayer: React.FC<ExperiencePlayerProps> = ({
   experience,
   roomCode,
+  playerName,
+  onSessionComplete,
   onExit,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const isMultiplayer = experience.supportsMultiplayer === true;
 
-  // Capture exact launch roomCode synchronously on mount so iframeSrc is accurate on first render
-  // and never reloads when PORTAL_ROOM_UPDATE updates liveRoomCode.
+  // Track exact session start time and ensure onSessionComplete fires at most once on exit/unmount
+  const sessionStartMsRef = useRef<number>(Date.now());
+  const sessionStartIsoRef = useRef<string>(new Date().toISOString());
+  const sessionCommittedRef = useRef<boolean>(false);
+  const onSessionCompleteRef = useRef(onSessionComplete);
+  onSessionCompleteRef.current = onSessionComplete;
+
+  // Capture exact launch roomCode and playerName synchronously on mount so iframeSrc is accurate
+  // on first render and never reloads mid-session.
   const [mountRoomCode] = useState<string | null>(() => (isMultiplayer ? roomCode : null));
+  const [mountPlayerName] = useState<string>(() => playerName);
   const [liveRoomCode, setLiveRoomCode] = useState<string | null>(() =>
     isMultiplayer ? roomCode : null
   );
@@ -188,9 +203,37 @@ export const ExperiencePlayer: React.FC<ExperiencePlayerProps> = ({
   const [buildStatus, setBuildStatus] = useState<'checking' | 'mounted' | 'fallback'>('checking');
 
   const iframeSrc = useMemo(
-    () => buildGameIframeSrc(experience.path, mountRoomCode),
-    [experience.path, mountRoomCode]
+    () => buildGameIframeSrc(experience.path, mountRoomCode, mountPlayerName),
+    [experience.path, mountRoomCode, mountPlayerName]
   );
+
+  const commitSessionOnce = () => {
+    if (sessionCommittedRef.current) return;
+    sessionCommittedRef.current = true;
+    const elapsedSeconds = Math.floor((Date.now() - sessionStartMsRef.current) / 1000);
+    if (elapsedSeconds >= 1) {
+      onSessionCompleteRef.current(experience.id, elapsedSeconds, sessionStartIsoRef.current);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      commitSessionOnce();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [experience.id]);
+
+  const handleIframeLoad = () => {
+    if (!mountPlayerName) return;
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        { type: 'ARUVERSE_PLAYER_PROFILE', playerName: mountPlayerName },
+        '*'
+      );
+    } catch {
+      // Ignore postMessage restrictions in sandboxed contexts
+    }
+  };
 
   // Detect standard & WebKit fullscreen API support gracefully
   useEffect(() => {
@@ -329,8 +372,8 @@ export const ExperiencePlayer: React.FC<ExperiencePlayerProps> = ({
   };
 
   const fallbackDoc = useMemo(
-    () => buildFallbackInteractiveSrcDoc(experience, iframeSrc, liveRoomCode),
-    [experience, iframeSrc, liveRoomCode]
+    () => buildFallbackInteractiveSrcDoc(experience, iframeSrc, liveRoomCode, mountPlayerName),
+    [experience, iframeSrc, liveRoomCode, mountPlayerName]
   );
 
   return (
@@ -345,18 +388,22 @@ export const ExperiencePlayer: React.FC<ExperiencePlayerProps> = ({
       {/* Full-Viewport Experience Iframe */}
       {buildStatus === 'mounted' ? (
         <iframe
+          ref={iframeRef}
           key={experience.id}
           src={iframeSrc}
           title={experience.title}
+          onLoad={handleIframeLoad}
           allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope"
           allowFullScreen
           className="w-full h-full border-0 block bg-[#07070a]"
         />
       ) : buildStatus === 'fallback' ? (
         <iframe
+          ref={iframeRef}
           key={`${experience.id}-fallback`}
           srcDoc={fallbackDoc}
           title={`${experience.title} preview`}
+          onLoad={handleIframeLoad}
           sandbox="allow-scripts"
           className="w-full h-full border-0 block bg-[#07070a]"
         />
@@ -533,6 +580,7 @@ export const ExperiencePlayer: React.FC<ExperiencePlayerProps> = ({
                   type="button"
                   onClick={() => {
                     uiSound.playClick();
+                    commitSessionOnce();
                     setShowExitConfirm(false);
                     onExit();
                   }}

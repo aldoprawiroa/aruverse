@@ -13,8 +13,14 @@ import {
   Compass,
   Sparkles,
   Gamepad2,
+  Bookmark,
+  Clock,
 } from 'lucide-react';
-import { CATEGORY_LABELS, type ExperienceEntry } from '../data/experiences';
+import {
+  CATEGORY_LABELS,
+  VIBE_LABELS,
+  type ExperienceEntry,
+} from '../data/experiences';
 import {
   buildInviteUrl,
   copyTextToClipboard,
@@ -25,8 +31,11 @@ import { ExhibitArtwork } from './ExhibitArtwork';
 
 interface ExperienceModalProps {
   experience: ExperienceEntry | null;
+  isFavorite: boolean;
   initialRoomCode: string | null;
   isDirectRoomInvite: boolean;
+  enableSlideshow?: boolean;
+  onToggleFavorite: (id: string) => void;
   onClose: () => void;
   onLaunch: (item: ExperienceEntry, roomCode: string | null) => void;
 }
@@ -69,12 +78,16 @@ function getContextualBannerCopy(item: ExperienceEntry): { title: string; subtit
  * Exhibit Inspector & Launch Modal.
  * Centered obsidian modal on desktop (>= 640px); morphs into a thumb-friendly Bottom Sheet
  * (max-h-[90dvh], drag handle, sticky safe-area bottom CTA) on mobile (< 640px).
- * Strictly multiplayer-aware: Room Code tools render ONLY when item.supportsMultiplayer === true.
+ * Displays Favorite toggle, Vibes + Session Length, clear Device Recommendation Strip,
+ * Desktop/Mobile Controls, and Multiplayer Room setup when supported.
  */
 export const ExperienceModal: React.FC<ExperienceModalProps> = ({
   experience,
+  isFavorite,
   initialRoomCode,
   isDirectRoomInvite,
+  enableSlideshow = true,
+  onToggleFavorite,
   onClose,
   onLaunch,
 }) => {
@@ -124,6 +137,31 @@ export const ExperienceModal: React.FC<ExperienceModalProps> = ({
 
   const contextualInfo = experience ? getContextualBannerCopy(experience) : null;
 
+  const getDeviceStripMeta = (item: ExperienceEntry) => {
+    if (item.deviceFit === 'pc-recommended') {
+      return {
+        headline: 'Recommended on PC, playable on Mobile',
+        containerClass: 'bg-amber-500/[0.08] border-amber-400/28',
+        titleClass: 'text-amber-200',
+        iconClass: 'text-amber-300',
+      };
+    }
+    if (item.deviceFit === 'mobile-first') {
+      return {
+        headline: 'Pocket Friendly · Smooth on Mobile & Desktop',
+        containerClass: 'bg-emerald-500/[0.08] border-emerald-400/25',
+        titleClass: 'text-emerald-200',
+        iconClass: 'text-emerald-300',
+      };
+    }
+    return {
+      headline: 'PC & Mobile Ready · Full Touch Support',
+      containerClass: 'bg-emerald-500/[0.06] border-emerald-400/22',
+      titleClass: 'text-emerald-200',
+      iconClass: 'text-emerald-300',
+    };
+  };
+
   return (
     <AnimatePresence>
       {experience && (
@@ -151,25 +189,55 @@ export const ExperienceModal: React.FC<ExperienceModalProps> = ({
               <div className="w-10 h-1 rounded-full bg-white/20" />
             </div>
 
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => {
-                uiSound.playClick();
-                onClose();
-              }}
-              aria-label="Close exhibit inspector"
-              className="absolute top-3 right-3 z-20 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-[#07070a]/80 hover:bg-[#15151c] border border-white/[0.12] text-zinc-300 hover:text-white transition-colors cursor-pointer backdrop-blur-sm"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            {/* Top-Right Action Cluster: Favorite Toggle + Close Button */}
+            <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  uiSound.playClick();
+                  onToggleFavorite(experience.id);
+                }}
+                aria-label={
+                  isFavorite
+                    ? `Remove ${experience.title} from favorites`
+                    : `Save ${experience.title} to favorites`
+                }
+                aria-pressed={isFavorite}
+                className={`inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border transition-all cursor-pointer backdrop-blur-sm ${
+                  isFavorite
+                    ? 'bg-zinc-100 border-white text-zinc-950'
+                    : 'bg-[#07070a]/80 hover:bg-[#15151c] border-white/[0.12] text-zinc-300 hover:text-white'
+                }`}
+              >
+                <Bookmark className={`w-4 h-4 ${isFavorite ? 'fill-zinc-950' : ''}`} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  uiSound.playClick();
+                  onClose();
+                }}
+                aria-label="Close exhibit inspector"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-[#07070a]/80 hover:bg-[#15151c] border border-white/[0.12] text-zinc-300 hover:text-white transition-colors cursor-pointer backdrop-blur-sm"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
             {/* Scrollable Modal / Sheet Body */}
             <div className="flex-1 overflow-y-auto overscroll-contain">
               {/* Visual Cover Header */}
-              <div className="relative h-[168px] sm:h-[220px] overflow-hidden border-b border-white/[0.08]">
-                <ExhibitArtwork item={experience} variant="spotlight" className="h-full" />
-                <div className="absolute bottom-3 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
+              <div className="relative h-[168px] sm:h-[215px] overflow-hidden border-b border-white/[0.08]">
+                <ExhibitArtwork
+                  item={experience}
+                  variant="spotlight"
+                  className="h-full"
+                  enableSlideshow={enableSlideshow}
+                  interactiveIndicators
+                  indicatorPosition="top-left"
+                />
+                <div className="absolute bottom-3 left-5 right-5 z-[4] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-mono text-[11px] bg-[#07070a]/82 border border-white/[0.12] px-2.5 py-1 rounded-md backdrop-blur-sm">
                     <span style={{ color: experience.accentColor }}>
                       {CATEGORY_LABELS[experience.category]}
@@ -194,7 +262,7 @@ export const ExperienceModal: React.FC<ExperienceModalProps> = ({
               </div>
 
               <div className="px-5 sm:px-7 py-5">
-                {/* Title & Genre */}
+                {/* Title & Year */}
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2
                     id="exhibit-modal-title"
@@ -214,12 +282,62 @@ export const ExperienceModal: React.FC<ExperienceModalProps> = ({
                   {experience.genre} · {experience.playerCount}
                 </p>
 
+                {/* Vibes & Session Length Row */}
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#15151c] border border-white/[0.08] text-zinc-200">
+                    <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                    <span>{experience.sessionLength}</span>
+                  </span>
+                  {experience.vibes.map((vibe) => (
+                    <span
+                      key={vibe}
+                      className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-zinc-300"
+                    >
+                      {VIBE_LABELS[vibe]}
+                    </span>
+                  ))}
+                </div>
+
                 <p className="mt-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
                   {experience.description}
                 </p>
 
+                {/* Clear Device Recommendation Strip above Controls */}
+                {(() => {
+                  const strip = getDeviceStripMeta(experience);
+                  return (
+                    <div
+                      data-testid="device-recommendation-strip"
+                      className={`mt-4 rounded-xl border p-3.5 flex items-start gap-3 ${strip.containerClass}`}
+                    >
+                      <div className="mt-0.5 flex items-center gap-1 shrink-0">
+                        {experience.deviceFit === 'pc-recommended' && (
+                          <Monitor className={`w-4 h-4 ${strip.iconClass}`} />
+                        )}
+                        {experience.deviceFit === 'cross-platform' && (
+                          <>
+                            <Monitor className={`w-4 h-4 ${strip.iconClass}`} />
+                            <Smartphone className={`w-4 h-4 ${strip.iconClass}`} />
+                          </>
+                        )}
+                        {experience.deviceFit === 'mobile-first' && (
+                          <Smartphone className={`w-4 h-4 ${strip.iconClass}`} />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className={`text-xs font-semibold ${strip.titleClass}`}>
+                          {strip.headline}
+                        </p>
+                        <p className="mt-0.5 text-xs text-zinc-300/90 leading-relaxed">
+                          {experience.deviceNote}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 {/* Desktop vs Mobile Touch Controls Breakdown */}
-                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="rounded-xl bg-[#15151c]/75 border border-white/[0.08] p-3.5">
                     <div className="flex items-center gap-2 text-xs font-semibold text-zinc-100">
                       <Monitor className="w-4 h-4 text-zinc-400 shrink-0" />
@@ -289,7 +407,7 @@ export const ExperienceModal: React.FC<ExperienceModalProps> = ({
                       <span className="text-[11px] text-zinc-400 truncate">
                         {cleanRoom
                           ? `Launches directly into room ${cleanRoom}`
-                          : 'Share a room code to race friends live'}
+                          : 'Share a room code to play live with friends'}
                       </span>
                       <button
                         type="button"

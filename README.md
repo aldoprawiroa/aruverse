@@ -3,8 +3,8 @@
 > A personal interactive universe of homemade games, 3D simulations, cozy sandboxes, and tactile physics toys, crafted for desktop and mobile browsers.
 
 [![Live Demo](https://img.shields.io/badge/live-aruverse.arudo999.workers.dev-facc15?style=flat-square&labelColor=0e0e13)](https://aruverse.arudo999.workers.dev)
-[![Version](https://img.shields.io/badge/release-v1.0.0-ffffff?style=flat-square&labelColor=0e0e13)](./CHANGELOG.md)
-[![Interactive Worlds](https://img.shields.io/badge/worlds-18_playable-38bdf8?style=flat-square&labelColor=0e0e13)](#exhibition-catalog)
+[![Version](https://img.shields.io/badge/release-v2.0.0-ffffff?style=flat-square&labelColor=0e0e13)](./CHANGELOG.md)
+[![Interactive Worlds](https://img.shields.io/badge/worlds-21_playable-38bdf8?style=flat-square&labelColor=0e0e13)](#exhibition-catalog)
 [![Multiplayer](https://img.shields.io/badge/multiplayer-5_live_P2P_titles-f59e0b?style=flat-square&labelColor=0e0e13)](#multiplayer-room-sync)
 [![License: MIT](https://img.shields.io/badge/license-MIT-34d399?style=flat-square&labelColor=0e0e13)](./LICENSE)
 
@@ -27,7 +27,14 @@
 
 ## Exhibition Catalog
 
-ARUVERSE **v1.0.0** ships with **18 playable worlds** across 4 categories (**13 Games**, **2 Simulations**, **1 Sandbox**, and **2 3D Physics Toys**), including **5 online multiplayer titles**.
+ARUVERSE **v2.0.0** ships with **21 playable worlds** across 4 categories (**15 Games**, **2 Simulations**, **2 Sandboxes**, and **2 3D Physics Toys**), including **5 online multiplayer titles**.
+
+### Featured New Worlds in v2.0.0 (3)
+| Title | Category | Mode | Highlights |
+| :--- | :--- | :--- | :--- |
+| **Red Five** | Games | 3D Dogfighter | T-65 X-Wing orbital combat above a sunlit planet, S-Foils, Chase/Cockpit/Orbit cams, asteroid dogfights |
+| **Dusk Depths** | Games | Naval Stealth | Retro pixel-art 3D WebGL2 submarine hunt, acoustic stealth, sonar ping, periscope, live Torpedo Cam |
+| **Reef Lagoon** | Sandboxes | Marine Sandbox | Sunlit Maldives-style 3D lagoon with GPU water ripples, caustics, rain, whirlpools, and 7 marine species |
 
 ### Simulations & Elemental Labs (2)
 | Title | Genre | Mode | Highlights |

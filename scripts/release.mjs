@@ -17,6 +17,9 @@ const workspaceViteApps = [
   'numpuz-atelier-3d',
   'swarm-protocol',
   'observatorium-tata-surya',
+  'reef-lagoon',
+  'red-five',
+  'dusk-depths',
 ];
 
 const bundledViteApps = [

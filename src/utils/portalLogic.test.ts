@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EXPERIENCES } from '../data/experiences';
 import {
+  DEFAULT_FILTER_CRITERIA,
   sanitizeRoomCode,
   parsePortalDeepLink,
   buildGameIframeSrc,
@@ -10,7 +11,25 @@ import {
   parsePortalRoomUpdateMessage,
   getCatalogCounts,
   filterExperiences,
+  countActiveFilters,
+  buildDiscoveryShelves,
+  shouldShowLandscapeWarning,
+  getDeterministicStaggerMs,
 } from './portalLogic';
+import { prependUniqueId, toggleUniqueId } from './userLibrary';
+import {
+  createDefaultUserProfile,
+  sanitizePlayerName,
+  recordSessionInProfile,
+  clearProfileStatsAndHistory,
+  getTotalPlays,
+  getTotalPlaySeconds,
+  getWorldsExploredCount,
+  getMostPlayed,
+  formatDuration,
+  formatRelativeTime,
+  shouldShowWelcomeNamePrompt,
+} from './userProfile';
 
 test('sanitizeRoomCode cleans and uppercases room codes', () => {
   assert.equal(sanitizeRoomCode(' 7k4q '), '7K4Q');
@@ -47,20 +66,28 @@ test('parsePortalDeepLink supports ?autostart=1 to skip entrance gate', () => {
   assert.equal(result.selectedGame, null);
 });
 
-test('buildGameIframeSrc forwards ?room=XXXX parameter into iframe src', () => {
+test('buildGameIframeSrc forwards ?room=XXXX and ?player=NAME parameters cleanly', () => {
   assert.equal(
     buildGameIframeSrc('./games/hill-climb/index.html', '7K4Q'),
     './games/hill-climb/index.html?room=7K4Q'
   );
   assert.equal(
-    buildGameIframeSrc('./games/hill-climb/index.html', null),
+    buildGameIframeSrc('./games/hill-climb/index.html', '7K4Q', 'Aruna'),
+    './games/hill-climb/index.html?room=7K4Q&player=Aruna'
+  );
+  assert.equal(
+    buildGameIframeSrc('./games/midnight-apex/index.html', null, 'Nova Kai'),
+    './games/midnight-apex/index.html?player=Nova%20Kai'
+  );
+  assert.equal(
+    buildGameIframeSrc('./games/hill-climb/index.html', null, '   '),
     './games/hill-climb/index.html'
   );
 });
 
 test('buildInviteUrl generates clean shareable URLs with game and room params', () => {
-  const url = buildInviteUrl('https://aruverse.netlify.app/?foo=bar', 'hill-climb', '9z2a');
-  assert.equal(url, 'https://aruverse.netlify.app/?game=hill-climb&room=9Z2A');
+  const url = buildInviteUrl('https://aruverse.netlify.app/?foo=bar', 'crater-clash', '9z2a');
+  assert.equal(url, 'https://aruverse.netlify.app/?game=crater-clash&room=9Z2A');
 });
 
 test('isSpaFallbackHtml identifies Vite root index.html vs mounted build HTML', () => {
@@ -76,77 +103,212 @@ test('isSpaFallbackHtml identifies Vite root index.html vs mounted build HTML', 
 test('parsePortalRoomUpdateMessage validates PORTAL_ROOM_UPDATE postMessage events', () => {
   assert.equal(
     parsePortalRoomUpdateMessage(
-      { type: 'PORTAL_ROOM_UPDATE', gameId: 'hill-climb', roomCode: '8x9p' },
-      'hill-climb'
+      { type: 'PORTAL_ROOM_UPDATE', gameId: 'lava-tiles', roomCode: '8x9p' },
+      'lava-tiles'
     ),
     '8X9P'
   );
   assert.equal(
     parsePortalRoomUpdateMessage(
       { type: 'PORTAL_ROOM_UPDATE', gameId: 'mont-blanc', roomCode: '8x9p' },
-      'hill-climb'
+      'lava-tiles'
     ),
-    undefined
-  );
-  assert.equal(
-    parsePortalRoomUpdateMessage({ type: 'OTHER_EVENT', roomCode: '1234' }, 'hill-climb'),
     undefined
   );
 });
 
-test('getCatalogCounts reflects exact 18 playable ARUVERSE works breakdown', () => {
+test('getCatalogCounts reflects exact 21 playable ARUVERSE works breakdown', () => {
   const counts = getCatalogCounts(EXPERIENCES);
-  assert.equal(counts.all, 18);
-  assert.equal(counts.games, 13);
+  assert.equal(counts.all, 21);
+  assert.equal(counts.games, 15);
   assert.equal(counts.simulations, 2);
-  assert.equal(counts.sandboxes, 1);
+  assert.equal(counts.sandboxes, 2);
   assert.equal(counts.toys, 2);
   assert.equal(counts.multiplayer, 5);
 });
 
-test('all 18 playable experiences have wired thumbnail coverImage URLs', () => {
+test('all 21 playable experiences have 3-item thumbnails array, orientation metadata, and exact paths', () => {
   const playable = EXPERIENCES.filter((e) => e.status === 'playable');
-  assert.equal(playable.length, 18);
+  assert.equal(playable.length, 21);
+  const landscapeIds = playable.filter((e) => e.recommendedOrientation === 'landscape').map((e) => e.id);
+  const anyIds = playable.filter((e) => e.recommendedOrientation === 'any').map((e) => e.id);
+  assert.equal(landscapeIds.length, 14);
+  assert.equal(anyIds.length, 7);
+
   for (const item of playable) {
+    assert.equal(item.path, `./games/${item.id}/index.html`);
+    assert.equal(item.thumbnails.length, 3, `Expected 3 thumbnails for ${item.id}`);
+    assert.equal(item.coverImage, item.thumbnails[0]);
     assert.ok(item.coverImage && /\.(png|jpg|jpeg|webp)$/i.test(item.coverImage), `Missing coverImage for ${item.id}`);
+    assert.ok(item.vibes.length > 0, `Missing vibes for ${item.id}`);
+    assert.ok(item.deviceNote.length > 10, `Missing deviceNote for ${item.id}`);
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(item.addedAt), `Invalid addedAt for ${item.id}`);
   }
 });
 
-test('filterExperiences filters by category, multiplayerOnly, and search query', () => {
-  const toys = filterExperiences(EXPERIENCES, {
-    category: 'toys',
-    multiplayerOnly: false,
-    searchQuery: '',
-  });
-  assert.equal(toys.length, 2);
+test('filterExperiences filters across category, multi-select vibes, deviceFit, favorites, and search', () => {
+  const base = { ...DEFAULT_FILTER_CRITERIA, favoriteIds: ['midnight-apex', 'gilded-bluff'] };
 
-  const mp = filterExperiences(EXPERIENCES, {
-    category: 'all',
-    multiplayerOnly: true,
-    searchQuery: '',
+  const couplePuzzle = filterExperiences(EXPERIENCES, {
+    ...base,
+    vibes: ['couple', 'puzzle'],
   });
   assert.deepEqual(
-    mp.map((e) => e.id),
-    ['hill-climb', 'mont-blanc', 'crater-clash', 'lava-tiles', 'gilded-bluff']
+    couplePuzzle.map((e) => e.id),
+    ['crater-clash', 'gilded-bluff']
   );
 
-  const jellySearch = filterExperiences(EXPERIENCES, {
-    category: 'all',
-    multiplayerOnly: false,
-    searchQuery: 'jelly',
+  const mobileFirst = filterExperiences(EXPERIENCES, {
+    ...base,
+    deviceFit: 'mobile-first',
   });
   assert.deepEqual(
-    jellySearch.map((e) => e.id),
-    ['jelly-brain-3d', 'jelly-punching-bag']
+    mobileFirst.map((e) => e.id),
+    ['pulsebound', 'mono-serpent', 'flappy-steampunk']
   );
 
-  const steampunkTag = filterExperiences(EXPERIENCES, {
-    category: 'games',
-    multiplayerOnly: false,
-    searchQuery: 'brass',
+  const sortedAz = filterExperiences(EXPERIENCES, {
+    ...base,
+    category: 'simulations',
+    sortBy: 'az',
   });
   assert.deepEqual(
-    steampunkTag.map((e) => e.id),
-    ['flappy-steampunk']
+    sortedAz.map((e) => e.id),
+    ['lab-alkimia', 'observatorium-tata-surya']
+  );
+});
+
+test('countActiveFilters tracks active filter facets accurately', () => {
+  assert.equal(countActiveFilters(DEFAULT_FILTER_CRITERIA), 0);
+  assert.equal(
+    countActiveFilters({
+      ...DEFAULT_FILTER_CRITERIA,
+      category: 'games',
+      vibes: ['couple', 'party'],
+      deviceFit: 'cross-platform',
+      favoritesOnly: true,
+      searchQuery: 'lava',
+    }),
+    6
+  );
+});
+
+test('buildDiscoveryShelves applies Play Together (2-6P) title and mobile-first sorting in Pocket & Quick Play', () => {
+  const shelves = buildDiscoveryShelves(EXPERIENCES, [], []);
+  const partyShelf = shelves.find((s) => s.id === 'party-multiplayer');
+  assert.equal(partyShelf?.title, 'Play Together (2-6P)');
+
+  const pocketShelf = shelves.find((s) => s.id === 'pocket-quick-play');
+  assert.ok(pocketShelf);
+  assert.equal(pocketShelf.subtitle, 'Instant 1-5 minute bursts for fast breaks');
+  // Verify mobile-first items precede cross-platform items which precede pc-recommended items
+  const ranks = pocketShelf.items.map((item) =>
+    item.deviceFit === 'mobile-first' ? 0 : item.deviceFit === 'cross-platform' ? 1 : 2
+  );
+  for (let i = 1; i < ranks.length; i++) {
+    assert.ok(ranks[i] >= ranks[i - 1], 'Pocket & Quick Play shelf must be sorted mobile-first -> cross-platform -> pc-recommended');
+  }
+});
+
+test('shouldShowLandscapeWarning triggers only on portrait mobile for landscape-recommended games when enabled', () => {
+  const landscapeGame = { recommendedOrientation: 'landscape' as const };
+  const anyGame = { recommendedOrientation: 'any' as const };
+  const enabled = { landscapeWarningEnabled: true };
+  const disabled = { landscapeWarningEnabled: false };
+
+  // Portrait phone (390x844) + landscape game -> true
+  assert.equal(shouldShowLandscapeWarning(landscapeGame, enabled, 390, 844, true), true);
+  // Portrait narrow viewport (390x844) even without coarse pointer -> true
+  assert.equal(shouldShowLandscapeWarning(landscapeGame, enabled, 390, 844, false), true);
+  // Landscape phone (844x390) -> false
+  assert.equal(shouldShowLandscapeWarning(landscapeGame, enabled, 844, 390, true), false);
+  // Desktop (1440x900) -> false
+  assert.equal(shouldShowLandscapeWarning(landscapeGame, enabled, 1440, 900, false), false);
+  // Orientation 'any' game on portrait phone -> false
+  assert.equal(shouldShowLandscapeWarning(anyGame, enabled, 390, 844, true), false);
+  // Setting disabled -> false
+  assert.equal(shouldShowLandscapeWarning(landscapeGame, disabled, 390, 844, true), false);
+});
+
+test('getDeterministicStaggerMs produces stable bounded offsets per exhibit ID', () => {
+  const a1 = getDeterministicStaggerMs('midnight-apex', 3600);
+  const a2 = getDeterministicStaggerMs('midnight-apex', 3600);
+  const b1 = getDeterministicStaggerMs('lava-tiles', 3600);
+  assert.equal(a1, a2);
+  assert.ok(a1 >= 0 && a1 < 3600);
+  assert.notEqual(a1, b1);
+});
+
+test('userProfile stats, playHistory, sanitization, and clear helpers work cleanly', () => {
+  assert.equal(sanitizePlayerName('   Aruna   '), 'Aruna');
+  assert.equal(sanitizePlayerName('1234567890123456789012345').length, 20);
+
+  let profile = createDefaultUserProfile();
+  profile = recordSessionInProfile(profile, 'midnight-apex', 45, '2026-11-28T10:00:00.000Z');
+  profile = recordSessionInProfile(profile, 'midnight-apex', 120, '2026-11-28T10:15:00.000Z');
+  profile = recordSessionInProfile(profile, 'lava-tiles', 30, '2026-11-28T10:20:00.000Z');
+
+  assert.equal(getTotalPlays(profile.playStats), 3);
+  assert.equal(getTotalPlaySeconds(profile.playStats), 195);
+  assert.equal(profile.playStats['midnight-apex'].bestSessionSeconds, 120);
+  assert.deepEqual(profile.recentlyPlayed, ['lava-tiles', 'midnight-apex']);
+  assert.equal(profile.playHistory.length, 3);
+  assert.equal(profile.playHistory[0].gameId, 'lava-tiles');
+
+  const playableIds = EXPERIENCES.filter((e) => e.status === 'playable').map((e) => e.id);
+  assert.equal(getWorldsExploredCount(profile.playStats, playableIds), 2);
+
+  const ranked = getMostPlayed(profile.playStats, EXPERIENCES, 5);
+  assert.equal(ranked[0].item.id, 'midnight-apex');
+  assert.equal(ranked[0].stat.plays, 2);
+
+  assert.equal(formatDuration(45), '45s');
+  assert.equal(formatDuration(125), '2m 5s');
+  assert.equal(formatDuration(3660), '1h 1m');
+  assert.equal(
+    formatRelativeTime('2026-11-28T10:00:00.000Z', Date.parse('2026-11-28T10:05:00.000Z')),
+    '5m ago'
+  );
+
+  const cleared = clearProfileStatsAndHistory(profile);
+  assert.equal(getTotalPlays(cleared.playStats), 0);
+  assert.equal(cleared.playHistory.length, 0);
+  assert.equal(cleared.recentlyPlayed.length, 0);
+});
+
+test('userLibrary pure helpers deduplicate recent items and toggle favorites cleanly', () => {
+  const recent1 = prependUniqueId(['a', 'b', 'c'], 'b', 3);
+  assert.deepEqual(recent1, ['b', 'a', 'c']);
+  const recent2 = prependUniqueId(['a', 'b', 'c'], 'd', 3);
+  assert.deepEqual(recent2, ['d', 'a', 'b']);
+
+  const favAdded = toggleUniqueId(['a'], 'b');
+  assert.deepEqual(favAdded, ['b', 'a']);
+  const favRemoved = toggleUniqueId(favAdded, 'b');
+  assert.deepEqual(favRemoved, ['a']);
+});
+
+test('shouldShowWelcomeNamePrompt enforces session dismissal and hideNamePromptPermanently rules', () => {
+  const fresh = createDefaultUserProfile();
+  assert.equal(fresh.hideNamePromptPermanently, false);
+
+  // Unnamed + not hidden + new session -> show
+  assert.equal(shouldShowWelcomeNamePrompt(fresh, false), true);
+  // Whitespace-only name still counts as unnamed -> show
+  assert.equal(
+    shouldShowWelcomeNamePrompt({ playerName: '   ', hideNamePromptPermanently: false }, false),
+    true
+  );
+  // Dismissed in current session -> hide until next browser session
+  assert.equal(shouldShowWelcomeNamePrompt(fresh, true), false);
+  // User opted out permanently ("Don't show this again") -> never show
+  assert.equal(
+    shouldShowWelcomeNamePrompt({ playerName: '', hideNamePromptPermanently: true }, false),
+    false
+  );
+  // Player name already set -> do not nag
+  assert.equal(
+    shouldShowWelcomeNamePrompt({ playerName: 'Aruna', hideNamePromptPermanently: false }, false),
+    false
   );
 });

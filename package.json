@@ -1,7 +1,7 @@
 {
   "name": "aruverse",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A personal interactive universe of homemade games, 3D simulations, cozy sandboxes, and tactile physics toys built for desktop and mobile.",
   "type": "module",
   "scripts": {

@@ -1,6 +1,14 @@
-import type { ExperienceCategory, ExperienceEntry } from '../data/experiences';
+import type {
+  DeviceFit,
+  ExperienceCategory,
+  ExperienceEntry,
+  ExperienceVibe,
+} from '../data/experiences';
+import { sanitizePlayerName, type UserSettings } from './userProfile';
 
 export type PortalStage = 'welcome' | 'hub' | 'in-game';
+export type HubMode = 'discover' | 'library';
+export type SortOption = 'featured' | 'newest' | 'az';
 
 export interface DeepLinkResult {
   initialStage: PortalStage;
@@ -17,9 +25,24 @@ export interface PortalRoomUpdateMessage {
 
 export interface FilterCriteria {
   category: 'all' | ExperienceCategory;
+  vibes: ExperienceVibe[];
+  deviceFit: 'all' | DeviceFit;
   multiplayerOnly: boolean;
+  favoritesOnly: boolean;
+  favoriteIds: string[];
   searchQuery: string;
+  sortBy: SortOption;
 }
+
+export const DEFAULT_FILTER_CRITERIA: Omit<FilterCriteria, 'favoriteIds'> = {
+  category: 'all',
+  vibes: [],
+  deviceFit: 'all',
+  multiplayerOnly: false,
+  favoritesOnly: false,
+  searchQuery: '',
+  sortBy: 'featured',
+};
 
 export interface CatalogCounts {
   all: number;
@@ -28,6 +51,14 @@ export interface CatalogCounts {
   toys: number;
   sandboxes: number;
   multiplayer: number;
+}
+
+export interface DiscoveryShelf {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: ExperienceEntry[];
+  viewAllFilter?: Partial<Omit<FilterCriteria, 'favoriteIds'>>;
 }
 
 /**
@@ -85,15 +116,59 @@ export function parsePortalDeepLink(search: string, items: ExperienceEntry[]): D
 }
 
 /**
- * Builds the iframe src URL for an experience, forwarding ?room=XXXX when present.
+ * Builds the iframe src URL for an experience, forwarding ?room=XXXX and ?player=NAME when present.
  */
-export function buildGameIframeSrc(gamePath: string, roomCode?: string | null): string {
+export function buildGameIframeSrc(
+  gamePath: string,
+  roomCode?: string | null,
+  playerName?: string | null
+): string {
   const cleanRoom = sanitizeRoomCode(roomCode);
-  if (!cleanRoom) {
+  const cleanPlayer = playerName ? sanitizePlayerName(playerName) : '';
+  const queryParts: string[] = [];
+
+  if (cleanRoom) {
+    queryParts.push(`room=${encodeURIComponent(cleanRoom)}`);
+  }
+  if (cleanPlayer) {
+    queryParts.push(`player=${encodeURIComponent(cleanPlayer)}`);
+  }
+
+  if (queryParts.length === 0) {
     return gamePath;
   }
+
   const separator = gamePath.includes('?') ? '&' : '?';
-  return `${gamePath}${separator}room=${encodeURIComponent(cleanRoom)}`;
+  return `${gamePath}${separator}${queryParts.join('&')}`;
+}
+
+/**
+ * Determines whether to intercept a mobile launch with the Landscape Orientation Warning popup.
+ */
+export function shouldShowLandscapeWarning(
+  item: Pick<ExperienceEntry, 'recommendedOrientation'>,
+  settings: Pick<UserSettings, 'landscapeWarningEnabled'>,
+  viewportWidth: number,
+  viewportHeight: number,
+  isCoarsePointer: boolean
+): boolean {
+  if (item.recommendedOrientation !== 'landscape') return false;
+  if (!settings.landscapeWarningEnabled) return false;
+  const isPortrait = viewportHeight > viewportWidth;
+  const isMobileLike = isCoarsePointer || viewportWidth < 900;
+  return isPortrait && isMobileLike;
+}
+
+/**
+ * Computes a deterministic phase stagger (in ms) from an item's ID so thumbnail slideshows
+ * across cards never transition in unison.
+ */
+export function getDeterministicStaggerMs(id: string, maxOffsetMs = 3600): number {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  }
+  return hash % Math.max(1, maxOffsetMs);
 }
 
 /**
@@ -169,19 +244,39 @@ export function getCatalogCounts(items: ExperienceEntry[]): CatalogCounts {
 }
 
 /**
- * Filters playable experiences by category, multiplayer toggle, and live search query
- * across title, shortTitle, genre, category, modeBadge, description, and tags.
+ * Counts how many non-default filter facets are currently active.
+ */
+export function countActiveFilters(criteria: Omit<FilterCriteria, 'favoriteIds'>): number {
+  let count = 0;
+  if (criteria.category !== 'all') count += 1;
+  count += criteria.vibes.length;
+  if (criteria.deviceFit !== 'all') count += 1;
+  if (criteria.multiplayerOnly) count += 1;
+  if (criteria.favoritesOnly) count += 1;
+  if (criteria.searchQuery.trim().length > 0) count += 1;
+  return count;
+}
+
+/**
+ * Filters and sorts playable experiences across category, multi-select vibes,
+ * deviceFit, multiplayerOnly, favoritesOnly, and live search query.
  */
 export function filterExperiences(
   items: ExperienceEntry[],
   criteria: FilterCriteria
 ): ExperienceEntry[] {
   const query = criteria.searchQuery.trim().toLowerCase();
+  const favSet = new Set(criteria.favoriteIds);
 
-  return items.filter((item) => {
+  const matched = items.filter((item) => {
     if (item.status !== 'playable') return false;
     if (criteria.category !== 'all' && item.category !== criteria.category) return false;
+    if (criteria.deviceFit !== 'all' && item.deviceFit !== criteria.deviceFit) return false;
     if (criteria.multiplayerOnly && item.supportsMultiplayer !== true) return false;
+    if (criteria.favoritesOnly && !favSet.has(item.id)) return false;
+    if (criteria.vibes.length > 0 && !criteria.vibes.every((v) => item.vibes.includes(v))) {
+      return false;
+    }
 
     if (query.length > 0) {
       const haystack = [
@@ -191,6 +286,9 @@ export function filterExperiences(
         item.category,
         item.modeBadge,
         item.description,
+        item.deviceNote,
+        item.sessionLength,
+        ...item.vibes,
         ...item.tags,
       ]
         .join(' ')
@@ -200,6 +298,125 @@ export function filterExperiences(
 
     return true;
   });
+
+  if (criteria.sortBy === 'az') {
+    return [...matched].sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  if (criteria.sortBy === 'newest') {
+    return [...matched].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
+  }
+
+  // Default 'featured': featured exhibits first while preserving curated catalog order
+  return [...matched].sort((a, b) => {
+    const aFeat = a.featured ? 0 : 1;
+    const bFeat = b.featured ? 0 : 1;
+    return aFeat - bFeat;
+  });
+}
+
+function getPocketSortRank(deviceFit: DeviceFit): number {
+  if (deviceFit === 'mobile-first') return 0;
+  if (deviceFit === 'cross-platform') return 1;
+  return 2;
+}
+
+/**
+ * Builds curated horizontal discovery shelves for Discover mode in priority order,
+ * omitting any empty shelves (such as Recently Played or Saved Favorites when none exist).
+ */
+export function buildDiscoveryShelves(
+  items: ExperienceEntry[],
+  recentIds: string[],
+  favoriteIds: string[]
+): DiscoveryShelf[] {
+  const playable = items.filter((e) => e.status === 'playable');
+  const byId = new Map(playable.map((e) => [e.id, e]));
+
+  const recentItems = recentIds
+    .map((id) => byId.get(id))
+    .filter((entry): entry is ExperienceEntry => Boolean(entry));
+
+  const favoriteItems = favoriteIds
+    .map((id) => byId.get(id))
+    .filter((entry): entry is ExperienceEntry => Boolean(entry));
+
+  const partyItems = playable.filter(
+    (e) => e.supportsMultiplayer === true || e.vibes.includes('party')
+  );
+  const coupleItems = playable.filter((e) => e.vibes.includes('couple'));
+  const competitiveItems = playable.filter((e) => e.vibes.includes('competitive'));
+  const chillItems = playable.filter(
+    (e) =>
+      e.vibes.includes('chill') ||
+      e.category === 'simulations' ||
+      e.category === 'sandboxes' ||
+      e.category === 'toys'
+  );
+  const bestOnPcItems = playable.filter((e) => e.deviceFit === 'pc-recommended');
+  const pocketQuickItems = playable
+    .filter((e) => e.deviceFit === 'mobile-first' || e.vibes.includes('quick-play'))
+    .sort((a, b) => getPocketSortRank(a.deviceFit) - getPocketSortRank(b.deviceFit));
+
+  const candidates: DiscoveryShelf[] = [
+    {
+      id: 'recently-played',
+      title: 'Recently Played',
+      subtitle: 'Jump straight back into your latest sessions',
+      items: recentItems,
+    },
+    {
+      id: 'saved-favorites',
+      title: 'Saved Favorites',
+      subtitle: 'Your bookmarked worlds ready to launch anytime',
+      items: favoriteItems,
+      viewAllFilter: { favoritesOnly: true },
+    },
+    {
+      id: 'party-multiplayer',
+      title: 'Play Together (2-6P)',
+      subtitle: 'Live room-code lobbies for racing, artillery, survival, and bluffing',
+      items: partyItems,
+      viewAllFilter: { multiplayerOnly: true },
+    },
+    {
+      id: 'couple-duo',
+      title: 'Couple & Duo Friendly',
+      subtitle: 'Great for 2-player head-to-head duels or passing turns together',
+      items: coupleItems,
+      viewAllFilter: { vibes: ['couple'] },
+    },
+    {
+      id: 'competitive',
+      title: 'Competitive & High-Score',
+      subtitle: 'Skill-based speedruns, tactical rivalries, and arcade score chases',
+      items: competitiveItems,
+      viewAllFilter: { vibes: ['competitive'] },
+    },
+    {
+      id: 'chill-labs',
+      title: 'Chill, Cozy & Interactive Labs',
+      subtitle: 'Unwind with 3D simulations, miniature sandboxes, and tactile soft-body toys',
+      items: chillItems,
+      viewAllFilter: { vibes: ['chill'] },
+    },
+    {
+      id: 'best-on-pc',
+      title: 'Best on PC (Playable on Mobile)',
+      subtitle: 'Wide-screen 3D shaders and precision controls, still fully playable on phones',
+      items: bestOnPcItems,
+      viewAllFilter: { deviceFit: 'pc-recommended' },
+    },
+    {
+      id: 'pocket-quick-play',
+      title: 'Pocket & Quick Play',
+      subtitle: 'Instant 1-5 minute bursts for fast breaks',
+      items: pocketQuickItems,
+      viewAllFilter: { vibes: ['quick-play'] },
+    },
+  ];
+
+  return candidates.filter((shelf) => shelf.items.length > 0);
 }
 
 /**

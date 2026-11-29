@@ -5,6 +5,7 @@ interface LabBackdropProps {
   activeAuraColor?: string;
   activeAccentColor?: string;
   isCoarsePointer?: boolean;
+  isDiving?: boolean;
 }
 
 const LAB_MOTES = [
@@ -23,16 +24,19 @@ const LAB_MOTES = [
 /**
  * Architectural obsidian lab atmosphere with dynamic per-exhibit adaptive ambient aura lighting,
  * perfectly centered orbital hairline geometry separated from inner parallax transforms,
- * micro-grain texture, and touch-safe subtle mouse parallax.
+ * micro-grain texture, portal-dive ring pulse, and touch-safe subtle mouse parallax.
  */
 export const LabBackdrop: React.FC<LabBackdropProps> = ({
   mouseOffset,
   activeAuraColor = 'rgba(56, 189, 248, 0.22)',
   activeAccentColor = '#38bdf8',
   isCoarsePointer = false,
+  isDiving = false,
 }) => {
   const mx = isCoarsePointer ? 0 : mouseOffset.x;
   const my = isCoarsePointer ? 0 : mouseOffset.y;
+  const ringScale = isDiving ? 1.04 : 1;
+  const auraScale = isDiving ? 1.03 : 1;
 
   return (
     <div
@@ -47,7 +51,7 @@ export const LabBackdrop: React.FC<LabBackdropProps> = ({
         <div
           className="w-[1080px] h-[720px] -mt-[14vh] rounded-full transition-all duration-700 ease-out will-change-transform shrink-0"
           style={{
-            transform: `translate3d(${mx * -14}px, ${my * -12}px, 0)`,
+            transform: `translate3d(${mx * -14}px, ${my * -12}px, 0) scale(${auraScale})`,
             background: `radial-gradient(ellipse at center, ${activeAuraColor} 0%, rgba(14, 14, 19, 0.22) 48%, rgba(7, 7, 10, 0) 74%)`,
           }}
         />
@@ -67,12 +71,24 @@ export const LabBackdrop: React.FC<LabBackdropProps> = ({
         <div
           className="relative flex items-center justify-center transition-transform duration-500 ease-out will-change-transform"
           style={{
-            transform: `translate3d(${mx * 10}px, ${my * 8}px, 0)`,
+            transform: `translate3d(${mx * 10}px, ${my * 8}px, 0) scale(${ringScale})`,
           }}
         >
-          <div className="w-[460px] h-[460px] rounded-full border border-white/[0.04]" />
-          <div className="absolute w-[780px] h-[780px] rounded-full border border-white/[0.035]" />
-          <div className="absolute w-[1140px] h-[1140px] rounded-full border border-white/[0.025]" />
+          <div
+            className={`w-[460px] h-[460px] rounded-full border transition-colors duration-500 ${
+              isDiving ? 'border-white/[0.085]' : 'border-white/[0.04]'
+            }`}
+          />
+          <div
+            className={`absolute w-[780px] h-[780px] rounded-full border transition-colors duration-500 ${
+              isDiving ? 'border-white/[0.065]' : 'border-white/[0.035]'
+            }`}
+          />
+          <div
+            className={`absolute w-[1140px] h-[1140px] rounded-full border transition-colors duration-500 ${
+              isDiving ? 'border-white/[0.045]' : 'border-white/[0.025]'
+            }`}
+          />
         </div>
       </div>
 
