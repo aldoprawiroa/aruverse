@@ -46,29 +46,41 @@ import swarmProtocol1 from '../assets/thumbnails/swarm-protocol-1.jpg';
 import swarmProtocol2 from '../assets/thumbnails/swarm-protocol-2.jpg';
 import swarmProtocol3 from '../assets/thumbnails/swarm-protocol-3.jpg';
 
-import wizardChess1 from '../assets/thumbnails/wizard-chess-3d.jpg';
+import wizardChess1 from '../assets/thumbnails/wizard-chess-1.png';
+import wizardChess2 from '../assets/thumbnails/wizard-chess-2.png';
+import wizardChess3 from '../assets/thumbnails/wizard-chess-3.png';
 
 import numpuz1 from '../assets/thumbnails/numpuz-1.png';
 import numpuz2 from '../assets/thumbnails/numpuz-2.png';
 import numpuz3 from '../assets/thumbnails/numpuz-3.png';
 
-import pocketWorld1 from '../assets/thumbnails/pocket-world-terrarium.jpg';
+import pocketWorld1 from '../assets/thumbnails/pocket-world-1.png';
+import pocketWorld2 from '../assets/thumbnails/pocket-world-2.png';
+import pocketWorld3 from '../assets/thumbnails/pocket-world-3.png';
 
 import jellyBrain1 from '../assets/thumbnails/jelly-brain-1.png';
 import jellyBrain2 from '../assets/thumbnails/jelly-brain-2.png';
-import jellyBrain3 from '../assets/thumbnails/jelly-brain-3d.jpg';
+import jellyBrain3 from '../assets/thumbnails/jelly-brain-3.png';
 
 import jellyBag1 from '../assets/thumbnails/jelly-bag-1.png';
 import jellyBag2 from '../assets/thumbnails/jelly-bag-2.png';
-import jellyBag3 from '../assets/thumbnails/jelly-punching-bag.jpg';
+import jellyBag3 from '../assets/thumbnails/jelly-bag-3.png';
 
 import pixelJet1 from '../assets/thumbnails/pixel-jet-1.png';
 import pixelJet2 from '../assets/thumbnails/pixel-jet-2.png';
 import pixelJet3 from '../assets/thumbnails/pixel-jet-3.png';
 
-import pulsebound1 from '../assets/thumbnails/pulsebound.jpg';
-import monoSerpent1 from '../assets/thumbnails/mono-serpent.jpg';
-import flappySteampunk1 from '../assets/thumbnails/flappy-steampunk.jpg';
+import pulsebound1 from '../assets/thumbnails/pulsebound-1.png';
+import pulsebound2 from '../assets/thumbnails/pulsebound-2.png';
+import pulsebound3 from '../assets/thumbnails/pulsebound-3.png';
+
+import monoSerpent1 from '../assets/thumbnails/mono-serpent-1.png';
+import monoSerpent2 from '../assets/thumbnails/mono-serpent-2.png';
+import monoSerpent3 from '../assets/thumbnails/mono-serpent-3.png';
+
+import flappySteampunk1 from '../assets/thumbnails/flappy-steampunk-1.png';
+import flappySteampunk2 from '../assets/thumbnails/flappy-steampunk-2.png';
+import flappySteampunk3 from '../assets/thumbnails/flappy-steampunk-3.png';
 
 export type ExperienceCategory = 'games' | 'simulations' | 'sandboxes' | 'toys';
 
@@ -572,7 +584,7 @@ const RAW_EXPERIENCES: Array<Omit<ExperienceEntry, 'coverImage'>> = [
     mobileControls: 'Tap piece & highlighted square · Drag board to orbit · Pinch to zoom',
     description:
       'Command sculpted stone chessmen inside a candlelit Gothic cathedral with animated melee captures, stone shatter physics, multiple camera angles, and adaptive tactical AI.',
-    thumbnails: makeThumbnailTriplet(wizardChess1),
+    thumbnails: makeThumbnailTriplet(wizardChess1, wizardChess2, wizardChess3),
     accentColor: '#c084fc',
     auraColor: 'rgba(192, 132, 252, 0.24)',
     year: '2026',
@@ -632,7 +644,7 @@ const RAW_EXPERIENCES: Array<Omit<ExperienceEntry, 'coverImage'>> = [
     mobileControls: 'Tap tool dock & tap globe to build · One-finger drag to rotate · Pinch to zoom',
     description:
       'Shape a living miniature faceted planet suspended inside a glass orb on a walnut stand. Grow villages, sail coastal boats, summon rainbows or snow, and enjoy a scenic orbital tour.',
-    thumbnails: makeThumbnailTriplet(pocketWorld1),
+    thumbnails: makeThumbnailTriplet(pocketWorld1, pocketWorld2, pocketWorld3),
     accentColor: '#34d399',
     auraColor: 'rgba(52, 211, 153, 0.22)',
     year: '2026',
@@ -755,7 +767,7 @@ const RAW_EXPERIENCES: Array<Omit<ExperienceEntry, 'coverImage'>> = [
     mobileControls: 'Press and hold anywhere to charge jump arc · Release cleanly to land in Perfect Zones',
     description:
       'Hold, release, and land perfectly. Guide an auto-running cube across a futuristic neon skyline by charging each deterministic jump, clearing spikes, and chaining amber Perfect Landing combos.',
-    thumbnails: makeThumbnailTriplet(pulsebound1),
+    thumbnails: makeThumbnailTriplet(pulsebound1, pulsebound2, pulsebound3),
     accentColor: '#a78bfa',
     auraColor: 'rgba(167, 139, 250, 0.24)',
     year: '2026',
@@ -786,7 +798,7 @@ const RAW_EXPERIENCES: Array<Omit<ExperienceEntry, 'coverImage'>> = [
     mobileControls: 'Swipe across the LCD screen or tap the built-in tactile pocket D-pad below',
     description:
       'A pocket-sized tribute to classic monochrome LCD Snake with wrap-around edges, Endless and Obstacle arenas (Twin Gates, Slalom, Crossing), bonus pickups, and selectable Sage, Moss, Gray, and Amber LCD tints.',
-    thumbnails: makeThumbnailTriplet(monoSerpent1),
+    thumbnails: makeThumbnailTriplet(monoSerpent1, monoSerpent2, monoSerpent3),
     accentColor: '#a3e635',
     auraColor: 'rgba(163, 230, 53, 0.20)',
     year: '2026',
@@ -817,7 +829,7 @@ const RAW_EXPERIENCES: Array<Omit<ExperienceEntry, 'coverImage'>> = [
     mobileControls: 'Tap anywhere on screen for crisp steam-powered flaps with on-screen pause control',
     description:
       'Pilot an animated clockwork mechanical bird across a parallax Victorian airship skyline and riveted brass pipes. Built with responsive HTML5 Canvas, procedural steam/spark effects, and persistent best ranks.',
-    thumbnails: makeThumbnailTriplet(flappySteampunk1),
+    thumbnails: makeThumbnailTriplet(flappySteampunk1, flappySteampunk2, flappySteampunk3),
     accentColor: '#d97706',
     auraColor: 'rgba(217, 119, 6, 0.24)',
     year: '2026',
