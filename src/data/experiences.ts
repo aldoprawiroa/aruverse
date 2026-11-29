@@ -1,86 +1,122 @@
-import redFive1 from '../assets/thumbnails/red-five-1.png';
-import redFive2 from '../assets/thumbnails/red-five-2.png';
-import redFive3 from '../assets/thumbnails/red-five-3.png';
+﻿import architeuthis1 from '../assets/thumbnails/architeuthis-teuthis-1.webp';
+import architeuthis2 from '../assets/thumbnails/architeuthis-teuthis-2.webp';
+import architeuthis3 from '../assets/thumbnails/architeuthis-teuthis-3.webp';
 
-import duskDepths1 from '../assets/thumbnails/dusk-depths-1.png';
-import duskDepths2 from '../assets/thumbnails/dusk-depths-2.png';
-import duskDepths3 from '../assets/thumbnails/dusk-depths-3.png';
+import eclipseLabyrinth1 from '../assets/thumbnails/eclipse-labyrinth-1.webp';
+import eclipseLabyrinth2 from '../assets/thumbnails/eclipse-labyrinth-2.webp';
+import eclipseLabyrinth3 from '../assets/thumbnails/eclipse-labyrinth-3.webp';
 
-import reefLagoon1 from '../assets/thumbnails/reef-lagoon-1.png';
-import reefLagoon2 from '../assets/thumbnails/reef-lagoon-2.png';
-import reefLagoon3 from '../assets/thumbnails/reef-lagoon-3.png';
+import syncSketch1 from '../assets/thumbnails/sync-sketch-1.webp';
+import syncSketch2 from '../assets/thumbnails/sync-sketch-2.webp';
+import syncSketch3 from '../assets/thumbnails/sync-sketch-3.webp';
 
-import observatorium1 from '../assets/thumbnails/observatorium-1.png';
-import observatorium2 from '../assets/thumbnails/observatorium-2.png';
-import observatorium3 from '../assets/thumbnails/observatorium-3.png';
+import starlightCarrom1 from '../assets/thumbnails/starlight-carrom-1.webp';
+import starlightCarrom2 from '../assets/thumbnails/starlight-carrom-2.webp';
+import starlightCarrom3 from '../assets/thumbnails/starlight-carrom-3.webp';
 
-import midnightApex1 from '../assets/thumbnails/midnight-apex-1.png';
-import midnightApex2 from '../assets/thumbnails/midnight-apex-2.png';
-import midnightApex3 from '../assets/thumbnails/midnight-apex-3.png';
+import atelierStriker1 from '../assets/thumbnails/atelier-striker-1.webp';
+import atelierStriker2 from '../assets/thumbnails/atelier-striker-2.webp';
+import atelierStriker3 from '../assets/thumbnails/atelier-striker-3.webp';
 
-import hillClimb1 from '../assets/thumbnails/hill-climb-1.png';
-import hillClimb2 from '../assets/thumbnails/hill-climb-2.png';
-import hillClimb3 from '../assets/thumbnails/hill-climb-3.png';
+import cozyDuoTerrarium1 from '../assets/thumbnails/cozy-duo-terrarium-1.webp';
+import cozyDuoTerrarium2 from '../assets/thumbnails/cozy-duo-terrarium-2.webp';
+import cozyDuoTerrarium3 from '../assets/thumbnails/cozy-duo-terrarium-3.webp';
 
-import montBlanc1 from '../assets/thumbnails/mont-blanc-1.png';
-import montBlanc2 from '../assets/thumbnails/mont-blanc-2.png';
-import montBlanc3 from '../assets/thumbnails/mont-blanc-3.png';
+import freqsync1 from '../assets/thumbnails/freqsync-wavelength-1.webp';
+import freqsync2 from '../assets/thumbnails/freqsync-wavelength-2.webp';
+import freqsync3 from '../assets/thumbnails/freqsync-wavelength-3.webp';
 
-import craterClash1 from '../assets/thumbnails/crater-clash-1.png';
-import craterClash2 from '../assets/thumbnails/crater-clash-2.png';
-import craterClash3 from '../assets/thumbnails/crater-clash-3.png';
+import midnightRamen1 from '../assets/thumbnails/midnight-ramen-duo-1.webp';
+import midnightRamen2 from '../assets/thumbnails/midnight-ramen-duo-2.webp';
+import midnightRamen3 from '../assets/thumbnails/midnight-ramen-duo-3.webp';
 
-import lavaTiles1 from '../assets/thumbnails/lava-tiles-1.png';
-import lavaTiles2 from '../assets/thumbnails/lava-tiles-2.png';
-import lavaTiles3 from '../assets/thumbnails/lava-tiles-3.png';
+import whisperVault1 from '../assets/thumbnails/whisper-vault-1.webp';
+import whisperVault2 from '../assets/thumbnails/whisper-vault-2.webp';
+import whisperVault3 from '../assets/thumbnails/whisper-vault-3.webp';
 
-import gildedBluff1 from '../assets/thumbnails/gilded-bluff-1.png';
-import gildedBluff2 from '../assets/thumbnails/gilded-bluff-2.png';
-import gildedBluff3 from '../assets/thumbnails/gilded-bluff-3.png';
+import redFive1 from '../assets/thumbnails/red-five-1.webp';
+import redFive2 from '../assets/thumbnails/red-five-2.webp';
+import redFive3 from '../assets/thumbnails/red-five-3.webp';
 
-import labAlkimia1 from '../assets/thumbnails/lab-alkimia-1.png';
-import labAlkimia2 from '../assets/thumbnails/lab-alkimia-2.png';
-import labAlkimia3 from '../assets/thumbnails/lab-alkimia-3.png';
+import duskDepths1 from '../assets/thumbnails/dusk-depths-1.webp';
+import duskDepths2 from '../assets/thumbnails/dusk-depths-2.webp';
+import duskDepths3 from '../assets/thumbnails/dusk-depths-3.webp';
 
-import swarmProtocol1 from '../assets/thumbnails/swarm-protocol-1.jpg';
-import swarmProtocol2 from '../assets/thumbnails/swarm-protocol-2.jpg';
-import swarmProtocol3 from '../assets/thumbnails/swarm-protocol-3.jpg';
+import reefLagoon1 from '../assets/thumbnails/reef-lagoon-1.webp';
+import reefLagoon2 from '../assets/thumbnails/reef-lagoon-2.webp';
+import reefLagoon3 from '../assets/thumbnails/reef-lagoon-3.webp';
 
-import wizardChess1 from '../assets/thumbnails/wizard-chess-1.png';
-import wizardChess2 from '../assets/thumbnails/wizard-chess-2.png';
-import wizardChess3 from '../assets/thumbnails/wizard-chess-3.png';
+import observatorium1 from '../assets/thumbnails/observatorium-1.webp';
+import observatorium2 from '../assets/thumbnails/observatorium-2.webp';
+import observatorium3 from '../assets/thumbnails/observatorium-3.webp';
 
-import numpuz1 from '../assets/thumbnails/numpuz-1.png';
-import numpuz2 from '../assets/thumbnails/numpuz-2.png';
-import numpuz3 from '../assets/thumbnails/numpuz-3.png';
+import midnightApex1 from '../assets/thumbnails/midnight-apex-1.webp';
+import midnightApex2 from '../assets/thumbnails/midnight-apex-2.webp';
+import midnightApex3 from '../assets/thumbnails/midnight-apex-3.webp';
 
-import pocketWorld1 from '../assets/thumbnails/pocket-world-1.png';
-import pocketWorld2 from '../assets/thumbnails/pocket-world-2.png';
-import pocketWorld3 from '../assets/thumbnails/pocket-world-3.png';
+import hillClimb1 from '../assets/thumbnails/hill-climb-1.webp';
+import hillClimb2 from '../assets/thumbnails/hill-climb-2.webp';
+import hillClimb3 from '../assets/thumbnails/hill-climb-3.webp';
 
-import jellyBrain1 from '../assets/thumbnails/jelly-brain-1.png';
-import jellyBrain2 from '../assets/thumbnails/jelly-brain-2.png';
-import jellyBrain3 from '../assets/thumbnails/jelly-brain-3.png';
+import montBlanc1 from '../assets/thumbnails/mont-blanc-1.webp';
+import montBlanc2 from '../assets/thumbnails/mont-blanc-2.webp';
+import montBlanc3 from '../assets/thumbnails/mont-blanc-3.webp';
 
-import jellyBag1 from '../assets/thumbnails/jelly-bag-1.png';
-import jellyBag2 from '../assets/thumbnails/jelly-bag-2.png';
-import jellyBag3 from '../assets/thumbnails/jelly-bag-3.png';
+import craterClash1 from '../assets/thumbnails/crater-clash-1.webp';
+import craterClash2 from '../assets/thumbnails/crater-clash-2.webp';
+import craterClash3 from '../assets/thumbnails/crater-clash-3.webp';
 
-import pixelJet1 from '../assets/thumbnails/pixel-jet-1.png';
-import pixelJet2 from '../assets/thumbnails/pixel-jet-2.png';
-import pixelJet3 from '../assets/thumbnails/pixel-jet-3.png';
+import lavaTiles1 from '../assets/thumbnails/lava-tiles-1.webp';
+import lavaTiles2 from '../assets/thumbnails/lava-tiles-2.webp';
+import lavaTiles3 from '../assets/thumbnails/lava-tiles-3.webp';
 
-import pulsebound1 from '../assets/thumbnails/pulsebound-1.png';
-import pulsebound2 from '../assets/thumbnails/pulsebound-2.png';
-import pulsebound3 from '../assets/thumbnails/pulsebound-3.png';
+import gildedBluff1 from '../assets/thumbnails/gilded-bluff-1.webp';
+import gildedBluff2 from '../assets/thumbnails/gilded-bluff-2.webp';
+import gildedBluff3 from '../assets/thumbnails/gilded-bluff-3.webp';
 
-import monoSerpent1 from '../assets/thumbnails/mono-serpent-1.png';
-import monoSerpent2 from '../assets/thumbnails/mono-serpent-2.png';
-import monoSerpent3 from '../assets/thumbnails/mono-serpent-3.png';
+import labAlkimia1 from '../assets/thumbnails/lab-alkimia-1.webp';
+import labAlkimia2 from '../assets/thumbnails/lab-alkimia-2.webp';
+import labAlkimia3 from '../assets/thumbnails/lab-alkimia-3.webp';
 
-import flappySteampunk1 from '../assets/thumbnails/flappy-steampunk-1.png';
-import flappySteampunk2 from '../assets/thumbnails/flappy-steampunk-2.png';
-import flappySteampunk3 from '../assets/thumbnails/flappy-steampunk-3.png';
+import swarmProtocol1 from '../assets/thumbnails/swarm-protocol-1.webp';
+import swarmProtocol2 from '../assets/thumbnails/swarm-protocol-2.webp';
+import swarmProtocol3 from '../assets/thumbnails/swarm-protocol-3.webp';
+
+import wizardChess1 from '../assets/thumbnails/wizard-chess-1.webp';
+import wizardChess2 from '../assets/thumbnails/wizard-chess-2.webp';
+import wizardChess3 from '../assets/thumbnails/wizard-chess-3.webp';
+
+import numpuz1 from '../assets/thumbnails/numpuz-1.webp';
+import numpuz2 from '../assets/thumbnails/numpuz-2.webp';
+import numpuz3 from '../assets/thumbnails/numpuz-3.webp';
+
+import pocketWorld1 from '../assets/thumbnails/pocket-world-1.webp';
+import pocketWorld2 from '../assets/thumbnails/pocket-world-2.webp';
+import pocketWorld3 from '../assets/thumbnails/pocket-world-3.webp';
+
+import jellyBrain1 from '../assets/thumbnails/jelly-brain-1.webp';
+import jellyBrain2 from '../assets/thumbnails/jelly-brain-2.webp';
+import jellyBrain3 from '../assets/thumbnails/jelly-brain-3.webp';
+
+import jellyBag1 from '../assets/thumbnails/jelly-bag-1.webp';
+import jellyBag2 from '../assets/thumbnails/jelly-bag-2.webp';
+import jellyBag3 from '../assets/thumbnails/jelly-bag-3.webp';
+
+import pixelJet1 from '../assets/thumbnails/pixel-jet-1.webp';
+import pixelJet2 from '../assets/thumbnails/pixel-jet-2.webp';
+import pixelJet3 from '../assets/thumbnails/pixel-jet-3.webp';
+
+import pulsebound1 from '../assets/thumbnails/pulsebound-1.webp';
+import pulsebound2 from '../assets/thumbnails/pulsebound-2.webp';
+import pulsebound3 from '../assets/thumbnails/pulsebound-3.webp';
+
+import monoSerpent1 from '../assets/thumbnails/mono-serpent-1.webp';
+import monoSerpent2 from '../assets/thumbnails/mono-serpent-2.webp';
+import monoSerpent3 from '../assets/thumbnails/mono-serpent-3.webp';
+
+import flappySteampunk1 from '../assets/thumbnails/flappy-steampunk-1.webp';
+import flappySteampunk2 from '../assets/thumbnails/flappy-steampunk-2.webp';
+import flappySteampunk3 from '../assets/thumbnails/flappy-steampunk-3.webp';
 
 export type ExperienceCategory = 'games' | 'simulations' | 'sandboxes' | 'toys';
 
@@ -190,6 +226,303 @@ export const ALL_VIBES: ExperienceVibe[] = [
 ];
 
 const RAW_EXPERIENCES: Array<Omit<ExperienceEntry, 'coverImage'>> = [
+  {
+    id: 'midnight-ramen-duo',
+    title: 'Midnight Ramen Duo',
+    shortTitle: 'Midnight Ramen',
+    path: './games/midnight-ramen-duo/index.html',
+    category: 'games',
+    status: 'playable',
+    featured: true,
+    supportsMultiplayer: true,
+    modeBadge: '2P Co-op Kitchen',
+    genre: '3D Neon Tokyo Ramen Stall Co-op',
+    playerCount: '1-2 Players (Online / Local / Solo)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Smooth across PC and mobile touch in landscape, with dedicated Broth Chef and Counter Host stations plus instant Solo switching.',
+    recommendedOrientation: 'landscape',
+    vibes: ['couple', 'party', 'competitive'],
+    sessionLength: '5-15 min',
+    addedAt: '2026-11-30',
+    tags: ['3D Co-op', 'Cooking', 'PeerJS', 'Tokyo Yatai', 'Duo'],
+    controlsSummary:
+      'Tap or click pots, broth, toppings & pass counter · Switch roles anytime in Solo or coordinate online as Broth Chef & Counter Host',
+    desktopControls:
+      'Click stations to boil noodles, ladle Shoyu/Tonkotsu broth, sear gyoza & serve customers · H toggle controls · Tab switch role in Solo',
+    mobileControls:
+      'Tap cooking stations and bottom action bar directly in landscape · Built-in quick callout pings for online duo play',
+    description:
+      'Run a rainy midnight Tokyo ramen yatai together in PeerJS Online Duo, Split-Table Co-op, or Solo Head-Chef mode across 6 handcrafted shifts and an Endless rush.',
+    thumbnails: makeThumbnailTriplet(midnightRamen1, midnightRamen2, midnightRamen3),
+    accentColor: '#f59e0b',
+    auraColor: 'rgba(245, 158, 11, 0.24)',
+    year: '2026',
+  },
+  {
+    id: 'whisper-vault',
+    title: 'Whisper Vault: Clockwork Code',
+    shortTitle: 'Whisper Vault',
+    path: './games/whisper-vault/index.html',
+    category: 'games',
+    status: 'playable',
+    featured: true,
+    supportsMultiplayer: true,
+    modeBadge: '2P Asymmetric Co-op',
+    genre: '3D Clockwork Safe-Cracking Puzzle',
+    playerCount: '1-2 Players (Online / Offline Seed / Solo)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Plays cleanly on both PC and landscape mobile. Best enjoyed over voice chat with one Tinkerer on the 3D vault and one Archivist on the manual.',
+    recommendedOrientation: 'landscape',
+    vibes: ['couple', 'puzzle', 'competitive'],
+    sessionLength: '5-15 min',
+    addedAt: '2026-11-30',
+    tags: ['Asymmetric Co-op', '3D Puzzle', 'Victorian', 'PeerJS', 'Communication'],
+    controlsSummary:
+      'Operate 3D brass vault modules as the Tinkerer · Decode silk filaments, astral rings & dials in the Blueprint Grimoire as the Archivist',
+    desktopControls:
+      'Click 3D vault modules, snip cables & spin brass dials · Tab toggles between 3D Vault and Blueprint Grimoire in Solo practice',
+    mobileControls:
+      'Tap module focus tabs along the bottom dock in landscape · Use interactive Archivist scratchpad checkboxes on phones or tablets',
+    description:
+      'A 2-player asymmetric Victorian clockwork safe-cracking co-op game inspired by tabletop bomb-defusal classics. One player manipulates the 3D brass vault while their partner decodes the Blueprint Grimoire.',
+    thumbnails: makeThumbnailTriplet(whisperVault1, whisperVault2, whisperVault3),
+    accentColor: '#eab308',
+    auraColor: 'rgba(234, 179, 8, 0.24)',
+    year: '2026',
+  },
+  {
+    id: 'eclipse-labyrinth',
+    title: 'Eclipse Labyrinth',
+    shortTitle: 'Eclipse Labyrinth',
+    path: './games/eclipse-labyrinth/index.html',
+    category: 'games',
+    status: 'playable',
+    featured: true,
+    supportsMultiplayer: true,
+    modeBadge: '2P Temple Co-op',
+    genre: '3D Isometric Co-op Temple Puzzle',
+    playerCount: '1-2 Players (Online / Local / Solo)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Great on desktop keyboards and mobile touch D-pads in landscape, with 10 celestial chambers for Solis and Umbra.',
+    recommendedOrientation: 'landscape',
+    vibes: ['couple', 'puzzle'],
+    sessionLength: '15+ min',
+    addedAt: '2026-11-30',
+    tags: ['3D Isometric', 'Co-op Puzzle', 'PeerJS', 'Sun & Moon', '10 Chambers'],
+    controlsSummary:
+      'WASD / Arrows move · E interact · Space/Tab swap spirit in Solo · Q/R orbit camera · Touch D-pad & action buttons on mobile',
+    desktopControls:
+      'WASD / Arrows to move Solis & Umbra · E to activate switches/prisms · Space/Tab to swap spirits in Solo · Q/R to rotate temple view',
+    mobileControls:
+      'On-screen tactile D-pad, Interact, Swap Spirit, and Camera Rotate buttons tailored for landscape touchscreens',
+    description:
+      'Guide Sun Spirit Solis and Moon Spirit Umbra through 10 sacred isometric temple chambers using elemental lava, lunar water, mirror prisms, and synchronized pressure plates in Online Duo, Local 2P, or Solo Switch.',
+    thumbnails: makeThumbnailTriplet(eclipseLabyrinth1, eclipseLabyrinth2, eclipseLabyrinth3),
+    accentColor: '#f59e0b',
+    auraColor: 'rgba(245, 158, 11, 0.22)',
+    year: '2026',
+  },
+  {
+    id: 'cozy-duo-terrarium',
+    title: 'Cozy Duo Terrarium',
+    shortTitle: 'Cozy Duo',
+    path: './games/cozy-duo-terrarium/index.html',
+    category: 'sandboxes',
+    status: 'playable',
+    featured: true,
+    supportsMultiplayer: true,
+    modeBadge: '2P Cozy Sandbox',
+    genre: '3D Co-op Glass Orb Miniature Diorama',
+    playerCount: '1-2 Players (Online Co-op / Solo)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Designed for relaxed side-by-side or long-distance co-op building on both desktop and mobile portrait or landscape.',
+    recommendedOrientation: 'any',
+    vibes: ['couple', 'chill'],
+    sessionLength: 'Open-Ended',
+    addedAt: '2026-11-30',
+    tags: ['Co-op Sandbox', '3D Diorama', 'PeerJS', 'Cozy', 'Couple'],
+    controlsSummary:
+      'Select terrain, flora, cottages & companions from bottom dock · Tap hex tiles to sculpt · Launch Wish Lanterns & Heart Sparkles together',
+    desktopControls:
+      'Click hex tiles to place & sculpt · Drag to orbit glass orb · Scroll to zoom · Switch Dawn, Sunset & Starlight atmospheres',
+    mobileControls:
+      'Tap build tray categories and tap hexes directly · One-finger orbit, pinch zoom, and live partner cursor sync',
+    description:
+      'Build a tranquil miniature hex sanctuary together inside a handcrafted glass terrarium orb. Plant sakura groves, place glowing cottages, release shared wish lanterns, and sync every tile live over PeerJS.',
+    thumbnails: makeThumbnailTriplet(cozyDuoTerrarium1, cozyDuoTerrarium2, cozyDuoTerrarium3),
+    accentColor: '#f472b6',
+    auraColor: 'rgba(244, 114, 182, 0.22)',
+    year: '2026',
+  },
+  {
+    id: 'starlight-carrom',
+    title: 'Starlight Carrom',
+    shortTitle: 'Starlight Carrom',
+    path: './games/starlight-carrom/index.html',
+    category: 'games',
+    status: 'playable',
+    featured: true,
+    supportsMultiplayer: true,
+    modeBadge: '1v1 Tabletop Duel',
+    genre: '3D Celestial Carrom & Marble Flick',
+    playerCount: '1-2 Players (Online / Pass & Play / AI)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Natural pull-back flick physics feel effortless on both phone touchscreens and desktop mouse.',
+    recommendedOrientation: 'any',
+    vibes: ['couple', 'competitive', 'quick-play'],
+    sessionLength: '5-15 min',
+    addedAt: '2026-11-30',
+    tags: ['Carrom', '3D Physics', 'Tabletop', 'PeerJS', '1v1'],
+    controlsSummary:
+      'Slide baseline to position striker · Pull back on striker to aim & flick · Classic Carrom & Celestial Knockout modes',
+    desktopControls:
+      'Drag baseline slider to position · Click and pull back on striker to aim with optional Pro Guide · Release to flick',
+    mobileControls:
+      'Slide thumb along baseline · Pull striker back and release to shoot · Auto-Flip camera supports face-to-face Pass & Play',
+    description:
+      'A tactile 3D walnut-and-brass carrom and marble flick tabletop duel featuring Classic Starlight Carrom, Celestial Knockout, Royal/Obsidian/Sakura boards, Solo AI, Pass & Play, and Online 1v1.',
+    thumbnails: makeThumbnailTriplet(starlightCarrom1, starlightCarrom2, starlightCarrom3),
+    accentColor: '#fbbf24',
+    auraColor: 'rgba(251, 191, 36, 0.22)',
+    year: '2026',
+  },
+  {
+    id: 'atelier-striker',
+    title: 'Atelier Striker: 3D Air Hockey',
+    shortTitle: 'Atelier Striker',
+    path: './games/atelier-striker/index.html',
+    category: 'games',
+    status: 'playable',
+    featured: false,
+    supportsMultiplayer: true,
+    modeBadge: '1v1 Air Hockey',
+    genre: '3D Tactile Tabletop Air Hockey',
+    playerCount: '1-2 Players (Same-Device / Online / AI)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Supports instant 2-finger face-to-face duels on one phone or tablet, PeerJS Online 1v1, and smooth desktop mouse play.',
+    recommendedOrientation: 'any',
+    vibes: ['couple', 'competitive', 'quick-play'],
+    sessionLength: '1-5 min',
+    addedAt: '2026-11-30',
+    tags: ['Air Hockey', '3D Physics', 'Same-Device 2P', 'PeerJS', '1v1'],
+    controlsSummary:
+      'Drag paddle to smash the puck · Supports same-device multi-touch 1v1, Online 1v1 rooms, Pure/Chaos/Chill Date modes, and AI',
+    desktopControls:
+      'Move mouse across your half of the table to strike and bank shots · Space / Esc to pause',
+    mobileControls:
+      'Direct low-latency finger tracking · Play face-to-face Local 2P with two players touching opposite ends of one screen',
+    description:
+      'Fast, museum-grade 1v1 3D tabletop air hockey with real-time km/h puck speed telemetry, Pure/Chaos/Chill Date rulesets, same-device multi-touch duels, PeerJS online rooms, and adaptive AI.',
+    thumbnails: makeThumbnailTriplet(atelierStriker1, atelierStriker2, atelierStriker3),
+    accentColor: '#38bdf8',
+    auraColor: 'rgba(56, 189, 248, 0.24)',
+    year: '2026',
+  },
+  {
+    id: 'sync-sketch',
+    title: 'Sync Sketch: Dual Draw',
+    shortTitle: 'Sync Sketch',
+    path: './games/sync-sketch/index.html',
+    category: 'games',
+    status: 'playable',
+    featured: false,
+    supportsMultiplayer: true,
+    modeBadge: '2P Drawing Atelier',
+    genre: 'Co-op Blind Split & Relay Drawing',
+    playerCount: '1-2 Players (Online / Pass & Play / Solo)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Tailored for finger sketching on phones/tablets and mouse/stylus drawing on desktop in portrait or landscape.',
+    recommendedOrientation: 'any',
+    vibes: ['couple', 'party', 'chill'],
+    sessionLength: '5-15 min',
+    addedAt: '2026-11-30',
+    tags: ['Drawing', 'Couple', 'Blind Split', 'PeerJS', 'Polaroid'],
+    controlsSummary:
+      'Draw behind the curtain in Blind Split-Half, swap every 5s in Relay, or sketch freely together · Export Polaroid keepsakes',
+    desktopControls:
+      'Click & drag to sketch · 1-4 select brushes · E eraser · Ctrl+Z undo · Save finished art to Session Gallery or Polaroid PNG',
+    mobileControls:
+      'Draw directly with your finger or stylus · Compact bottom tool dock with color swatches, brush sizes, stamps & undo',
+    description:
+      'A cozy creative drawing atelier for couples and duos with Blind Split-Half behind a velvet curtain, 5-Second Relay baton swaps, Free Sketch Lounge, Cream/Chalkboard/Blueprint surfaces, and Polaroid exports.',
+    thumbnails: makeThumbnailTriplet(syncSketch1, syncSketch2, syncSketch3),
+    accentColor: '#e8b96a',
+    auraColor: 'rgba(232, 185, 106, 0.22)',
+    year: '2026',
+  },
+  {
+    id: 'freqsync-wavelength',
+    title: 'FreqSync: Wavelength 3D',
+    shortTitle: 'FreqSync 3D',
+    path: './games/freqsync-wavelength/index.html',
+    category: 'games',
+    status: 'playable',
+    featured: false,
+    supportsMultiplayer: true,
+    modeBadge: '2P Mind-Reading',
+    genre: '3D Brass & Walnut Frequency Tabletop',
+    playerCount: '1-2 Players (Online / Pass & Play / Solo)',
+    deviceFit: 'cross-platform',
+    deviceNote:
+      'Effortless 3D brass dial dragging on both desktop and mobile screens, with privacy shutter support for same-device play.',
+    recommendedOrientation: 'any',
+    vibes: ['couple', 'party', 'chill'],
+    sessionLength: '5-15 min',
+    addedAt: '2026-11-30',
+    tags: ['Wavelength', 'Couple', '3D Dial', 'PeerJS', 'Party'],
+    controlsSummary:
+      'Give a clue along the spectrum · Drag the 3D brass dial to read your partner mind · 4 curated prompt decks in EN & ID',
+    desktopControls:
+      'Drag the 3D brass needle or tap Left/Right arrows to fine-tune frequency · Lock in and raise the brass shutter to score',
+    mobileControls:
+      'Swipe the 3D brass dial smoothly on touchscreens · Built-in Pass & Play privacy interstitial prevents accidental peeks',
+    description:
+      'A tactile 3D retro-futuristic brass-and-walnut mind-reading tabletop game for couples and duos. Pick from Date Night, Food Chaos, Pop Culture, and Deep Talk decks in Pass & Play, Online Duo, or Solo.',
+    thumbnails: makeThumbnailTriplet(freqsync1, freqsync2, freqsync3),
+    accentColor: '#f59e0b',
+    auraColor: 'rgba(245, 158, 11, 0.22)',
+    year: '2026',
+  },
+  {
+    id: 'architeuthis-teuthis',
+    title: 'Architeuthis AX-10: Teuthis',
+    shortTitle: 'Architeuthis AX-10',
+    path: './games/architeuthis-teuthis/index.html',
+    category: 'simulations',
+    status: 'playable',
+    featured: true,
+    supportsMultiplayer: false,
+    modeBadge: '3D Engineering Sim',
+    genre: 'Procedural 3D Robotic Squid Teardown',
+    playerCount: 'Interactive 3D Lab',
+    deviceFit: 'pc-recommended',
+    deviceNote:
+      'Best experienced on PC for full 3D-anchored engineering callouts and live telemetry panels. Fully orbitable and scrubbable on mobile.',
+    recommendedOrientation: 'landscape',
+    vibes: ['chill'],
+    sessionLength: 'Open-Ended',
+    addedAt: '2026-11-30',
+    tags: ['3D Teardown', 'Robotics', 'Three.js', 'Procedural', 'Telemetry'],
+    controlsSummary:
+      'Drag to orbit · Scroll/pinch to zoom · Scrub the 9-chapter disassembly timeline · Jump to Optics, Head Core, Arm, Mantle & Teardown',
+    desktopControls:
+      'Left-drag to orbit · Scroll to zoom · Space play/pause · R or double-click reset camera · Scrub timeline or pick chapter pills',
+    mobileControls:
+      'One-finger drag to orbit 3D chassis · Pinch to zoom · Tap chapter pills and bottom timeline scrubber to explode assemblies',
+    description:
+      'An editorial, 100% procedural 3D robotic giant squid engineering teardown featuring 220-link quaternion FK arms, a 10-blade mechanical iris, hydro-jet siphon, live mantle pressure telemetry, and radial disassembly.',
+    thumbnails: makeThumbnailTriplet(architeuthis1, architeuthis2, architeuthis3),
+    accentColor: '#8a4dff',
+    auraColor: 'rgba(138, 77, 255, 0.24)',
+    year: '2026',
+  },
   {
     id: 'red-five',
     title: 'Red Five',
@@ -567,23 +900,23 @@ const RAW_EXPERIENCES: Array<Omit<ExperienceEntry, 'coverImage'>> = [
     category: 'games',
     status: 'playable',
     featured: false,
-    supportsMultiplayer: false,
-    modeBadge: 'Solo vs AI',
+    supportsMultiplayer: true,
+    modeBadge: 'Solo & 1v1 Duo',
     genre: '3D Gothic Strategy Chess',
-    playerCount: 'Solo vs Adaptive AI',
+    playerCount: 'Solo vs AI · Local & Online 1v1',
     deviceFit: 'pc-recommended',
     deviceNote:
-      'Best experienced on PC for wide board visibility and smooth 3D camera orbiting. Fully playable on mobile touch.',
+      'Best experienced on PC for wide board visibility and smooth 3D camera orbiting. Fully playable on mobile touch, including Pass & Play and Online 1v1.',
     recommendedOrientation: 'landscape',
-    vibes: ['competitive', 'puzzle'],
+    vibes: ['couple', 'competitive', 'puzzle'],
     sessionLength: '15+ min',
     addedAt: '2026-11-19',
-    tags: ['3D Strategy', 'Chess', 'Gothic', 'AI Opponent'],
-    controlsSummary: 'Click or tap pieces to inspect valid moves · Drag to orbit 3D sanctum camera',
-    desktopControls: 'Left-click piece & target tile · Right-drag to orbit board · Scroll to zoom · H toggle HUD',
-    mobileControls: 'Tap piece & highlighted square · Drag board to orbit · Pinch to zoom',
+    tags: ['3D Strategy', 'Chess', '1v1 Duo', 'PeerJS', 'Chess Clock'],
+    controlsSummary: 'Click or tap pieces to move · Play Duo / Clock for Online 1v1, Pass & Play, or Solo vs AI',
+    desktopControls: 'Left-click piece & target tile · Play Duo / Clock for 1v1 PeerJS or Pass & Play · Right-drag orbit · H toggle HUD',
+    mobileControls: 'Tap piece & highlighted square · Open Controls → Play Duo / Clock for Pass & Play or Online 1v1',
     description:
-      'Command sculpted stone chessmen inside a candlelit Gothic cathedral with animated melee captures, stone shatter physics, multiple camera angles, and adaptive tactical AI.',
+      'Command sculpted stone chessmen inside a candlelit Gothic cathedral with animated melee captures, stone shatter physics, optional Blitz/Rapid chess clocks, Pass & Play with auto-rotating camera, Online 1v1 PeerJS rooms, and adaptive AI.',
     thumbnails: makeThumbnailTriplet(wizardChess1, wizardChess2, wizardChess3),
     accentColor: '#c084fc',
     auraColor: 'rgba(192, 132, 252, 0.24)',

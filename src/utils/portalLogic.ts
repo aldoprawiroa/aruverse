@@ -375,14 +375,14 @@ export function buildDiscoveryShelves(
     {
       id: 'party-multiplayer',
       title: 'Play Together (2-6P)',
-      subtitle: 'Live room-code lobbies for racing, artillery, survival, and bluffing',
+      subtitle: 'Live room-code lobbies for duo co-op, tabletop duels, racing, and survival',
       items: partyItems,
       viewAllFilter: { multiplayerOnly: true },
     },
     {
       id: 'couple-duo',
       title: 'Couple & Duo Friendly',
-      subtitle: 'Great for 2-player head-to-head duels or passing turns together',
+      subtitle: 'Co-op adventures, blind sketch duels, mind-reading dials, and 2-player rivalries',
       items: coupleItems,
       viewAllFilter: { vibes: ['couple'] },
     },

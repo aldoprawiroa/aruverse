@@ -105,7 +105,7 @@ function buildFallbackInteractiveSrcDoc(
   <div class="panel">
     <div class="kicker">ARUVERSE DROP-IN MOUNT READY · ${safeMode}</div>
     <h1>${safeTitle}</h1>
-    <p>Running full-bleed at <strong>100vw × 100dvh</strong> and targeting <code>${safePath}</code>. Drop your compiled build bundle into Netlify static hosting at:</p>
+    <p>Running full-bleed at <strong>100vw × 100dvh</strong> and targeting <code>${safePath}</code>. Drop your compiled build bundle into Cloudflare Workers static hosting at:</p>
     <div class="code-box">${mountPath}<br/><span style="color:#a1a1aa;">Iframe URL:</span> ${iframeUrl}<br/><span style="color:#a1a1aa;">Player:</span> ${safePlayer}<br/><span style="color:#a1a1aa;">Session:</span> ${roomDisplay}</div>
     <div class="meta">Controls: ${safeControls}</div>
     <div class="telemetry" id="telemetry">Interactive Frame Ready · Tap, drag, or press WASD / Arrows</div>
@@ -228,7 +228,7 @@ export const ExperiencePlayer: React.FC<ExperiencePlayerProps> = ({
     try {
       iframeRef.current?.contentWindow?.postMessage(
         { type: 'ARUVERSE_PLAYER_PROFILE', playerName: mountPlayerName },
-        '*'
+        window.location.origin
       );
     } catch {
       // Ignore postMessage restrictions in sandboxed contexts

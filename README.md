@@ -3,9 +3,9 @@
 > A personal interactive universe of homemade games, 3D simulations, cozy sandboxes, and tactile physics toys, crafted for desktop and mobile browsers.
 
 [![Live Demo](https://img.shields.io/badge/live-aruverse.arudo999.workers.dev-facc15?style=flat-square&labelColor=0e0e13)](https://aruverse.arudo999.workers.dev)
-[![Version](https://img.shields.io/badge/release-v2.0.0-ffffff?style=flat-square&labelColor=0e0e13)](./CHANGELOG.md)
-[![Interactive Worlds](https://img.shields.io/badge/worlds-21_playable-38bdf8?style=flat-square&labelColor=0e0e13)](#exhibition-catalog)
-[![Multiplayer](https://img.shields.io/badge/multiplayer-5_live_P2P_titles-f59e0b?style=flat-square&labelColor=0e0e13)](#multiplayer-room-sync)
+[![Version](https://img.shields.io/badge/release-v3.0.0-ffffff?style=flat-square&labelColor=0e0e13)](./CHANGELOG.md)
+[![Interactive Worlds](https://img.shields.io/badge/worlds-30_playable-38bdf8?style=flat-square&labelColor=0e0e13)](#exhibition-catalog)
+[![Multiplayer](https://img.shields.io/badge/multiplayer-14_live_P2P_titles-f59e0b?style=flat-square&labelColor=0e0e13)](#multiplayer-room-sync)
 [![License: MIT](https://img.shields.io/badge/license-MIT-34d399?style=flat-square&labelColor=0e0e13)](./LICENSE)
 
 **Live Site:** [https://aruverse.arudo999.workers.dev](https://aruverse.arudo999.workers.dev)
@@ -27,9 +27,22 @@
 
 ## Exhibition Catalog
 
-ARUVERSE **v2.0.0** ships with **21 playable worlds** across 4 categories (**15 Games**, **2 Simulations**, **2 Sandboxes**, and **2 3D Physics Toys**), including **5 online multiplayer titles**.
+ARUVERSE **v3.0.0** ships with **30 playable worlds** across 4 categories (**22 Games**, **3 Simulations**, **3 Sandboxes**, and **2 3D Physics Toys**), including **14 online multiplayer / co-op titles** and **90 real gameplay screenshots** (3 per world).
 
-### Featured New Worlds in v2.0.0 (3)
+### New Worlds in v3.0.0: Couple, Duo & 3D Lab Expansion (9)
+| Title | Category | Mode | Highlights |
+| :--- | :--- | :--- | :--- |
+| **Midnight Ramen Duo** | Games | 2P Co-op Kitchen | 3D neon Tokyo midnight ramen yatai with Online Duo, Split-Table Co-op, Solo switching, 6 shifts & Endless |
+| **Whisper Vault: Clockwork Code** | Games | 2P Asymmetric Co-op | 3D Victorian brass vault for the Tinkerer + interactive Blueprint Grimoire manual for the Archivist |
+| **Eclipse Labyrinth** | Games | 2P Temple Co-op | 3D isometric temple puzzle across 10 celestial chambers guiding Sun Spirit Solis & Moon Spirit Umbra |
+| **Cozy Duo Terrarium** | Sandboxes | 2P Cozy Sandbox | Live PeerJS 2-player glass-orb miniature hex diorama with cottages, sakura groves, wish lanterns & atmospheres |
+| **Starlight Carrom** | Games | 1v1 Tabletop Duel | 3D walnut-and-brass carrom & marble flick duel with Classic Carrom, Celestial Knockout, Solo AI & Online 1v1 |
+| **Atelier Striker: 3D Air Hockey** | Games | 1v1 Air Hockey | 3D tabletop air hockey with km/h speed telemetry, same-device multi-touch 2P, Online 1v1 & adaptive AI |
+| **Sync Sketch: Dual Draw** | Games | 2P Drawing Atelier | Blind Split-Half behind a velvet curtain, 5-Second Relay, Free Sketch Lounge & Polaroid keepsake exports |
+| **FreqSync: Wavelength 3D** | Games | 2P Mind-Reading | 3D brass-and-walnut mind-reading tabletop with 4 curated EN/ID decks, Pass & Play privacy shutter & Online Duo |
+| **Architeuthis AX-10: Teuthis** | Simulations | 3D Engineering Sim | 100% procedural 3D robotic giant squid teardown with 220-link FK arms, 10-blade iris & live telemetry |
+
+### Featured Worlds from v2.0.0 (3)
 | Title | Category | Mode | Highlights |
 | :--- | :--- | :--- | :--- |
 | **Red Five** | Games | 3D Dogfighter | T-65 X-Wing orbital combat above a sunlit planet, S-Foils, Chase/Cockpit/Orbit cams, asteroid dogfights |

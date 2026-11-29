@@ -117,23 +117,23 @@ test('parsePortalRoomUpdateMessage validates PORTAL_ROOM_UPDATE postMessage even
   );
 });
 
-test('getCatalogCounts reflects exact 21 playable ARUVERSE works breakdown', () => {
+test('getCatalogCounts reflects exact 30 playable ARUVERSE works breakdown', () => {
   const counts = getCatalogCounts(EXPERIENCES);
-  assert.equal(counts.all, 21);
-  assert.equal(counts.games, 15);
-  assert.equal(counts.simulations, 2);
-  assert.equal(counts.sandboxes, 2);
+  assert.equal(counts.all, 30);
+  assert.equal(counts.games, 22);
+  assert.equal(counts.simulations, 3);
+  assert.equal(counts.sandboxes, 3);
   assert.equal(counts.toys, 2);
-  assert.equal(counts.multiplayer, 5);
+  assert.equal(counts.multiplayer, 14);
 });
 
-test('all 21 playable experiences have 3-item thumbnails array, orientation metadata, and exact paths', () => {
+test('all 30 playable experiences have 3-item thumbnails array, orientation metadata, and exact paths', () => {
   const playable = EXPERIENCES.filter((e) => e.status === 'playable');
-  assert.equal(playable.length, 21);
+  assert.equal(playable.length, 30);
   const landscapeIds = playable.filter((e) => e.recommendedOrientation === 'landscape').map((e) => e.id);
   const anyIds = playable.filter((e) => e.recommendedOrientation === 'any').map((e) => e.id);
-  assert.equal(landscapeIds.length, 14);
-  assert.equal(anyIds.length, 7);
+  assert.equal(landscapeIds.length, 18);
+  assert.equal(anyIds.length, 12);
 
   for (const item of playable) {
     assert.equal(item.path, `./games/${item.id}/index.html`);
@@ -155,7 +155,7 @@ test('filterExperiences filters across category, multi-select vibes, deviceFit, 
   });
   assert.deepEqual(
     couplePuzzle.map((e) => e.id),
-    ['crater-clash', 'gilded-bluff']
+    ['whisper-vault', 'eclipse-labyrinth', 'crater-clash', 'gilded-bluff', 'wizard-chess-3d']
   );
 
   const mobileFirst = filterExperiences(EXPERIENCES, {
@@ -174,7 +174,7 @@ test('filterExperiences filters across category, multi-select vibes, deviceFit, 
   });
   assert.deepEqual(
     sortedAz.map((e) => e.id),
-    ['lab-alkimia', 'observatorium-tata-surya']
+    ['architeuthis-teuthis', 'lab-alkimia', 'observatorium-tata-surya']
   );
 });
 

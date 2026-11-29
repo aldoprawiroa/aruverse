@@ -430,7 +430,7 @@ export default function App() {
         } else {
           url.searchParams.delete('room');
         }
-        window.history.replaceState({}, '', url.toString());
+        window.history.pushState({ aruverseStage: 'in-game', gameId: item.id }, '', url.toString());
       } catch {
         // Ignore history errors in sandboxed iframes
       }
@@ -477,6 +477,19 @@ export default function App() {
     setStage('hub');
     clearPortalQueryParams();
   }, []);
+
+  // Support browser / mobile hardware Back button while playing an experience
+  useEffect(() => {
+    if (stage !== 'in-game') return;
+    const handlePopState = () => {
+      setActiveExperience(null);
+      setActiveRoomCode(null);
+      setIsDirectInvite(false);
+      setStage('hub');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [stage]);
 
   return (
     <div className="relative min-h-[100dvh] w-full bg-[#07070a] text-zinc-100 overflow-x-clip">
@@ -603,8 +616,14 @@ export default function App() {
         onToggleShowNamePrompt={handleToggleShowNamePrompt}
         onClearHistory={handleClearHistory}
         onResetProfile={handleResetProfile}
-        onSelectExperience={handleSelectExperience}
-        onQuickLaunch={(item) => handleLaunchExperience(item, null)}
+        onSelectExperience={(item) => {
+          setShowProfileModal(false);
+          handleSelectExperience(item);
+        }}
+        onQuickLaunch={(item) => {
+          setShowProfileModal(false);
+          handleLaunchExperience(item, null);
+        }}
       />
 
       {/* Exhibit Inspector & Launch Modal (Centered on Desktop, Bottom Sheet on Mobile) */}
